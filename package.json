@@ -1,0 +1,18 @@
+{
+  "name": "kanban-tasks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mini tableau de tâches Kanban — API NestJS et interface Next.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace backend",
+    "dev:web": "npm run dev --workspace frontend"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@kanban/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types partagés entre l'API et l'interface — aucun code exécutable",
+  "types": "index.ts",
+  "main": "index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts"
+    }
+  }
+}

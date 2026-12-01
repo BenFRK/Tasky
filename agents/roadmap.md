@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Monorepo npm workspaces en place : `package.json` racine, package `@kanban/shared` (types purs) lié et vérifié en `--strict` |
 | 2026-12-01 | Décisions tranchées et justifiées : formulaire **manuel** (pas de `react-hook-form`) et premier chargement par **`useEffect` client** (B6 écarté) ; registre des décisions ajouté à `architecture.md` |
 | 2026-12-01 | Remote `origin` déclaré vers `github.com/BenFRK/Tasky` (dépôt public, vide) ; push en attente d'un moyen d'authentification |
 | 2026-12-01 | Dépôt Git initialisé sur `main` : `.gitignore` racine + premier commit `chore(agents)` regroupant la documentation |

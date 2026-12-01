@@ -5,55 +5,52 @@
 
 ## Tâche
 
-Trancher les deux décisions ouvertes du front, puis consigner **toutes** les décisions prises
-avec leur raison.
+Créer le workspace npm racine et le package `shared/` avec ses types.
 
 **Date :** 2026-12-01
-**Consignes d'origine :** « Fais l'option 3 : on tranche react-hook-form et le mode de premier
-chargement », puis « Note toutes les décisions prises avec leur raison ».
-
-## Arbitrages reçus
-
-| Question | Réponse du donneur d'ordre |
-| --- | --- |
-| Formulaire | **Manuel** : `useState` dans `TaskForm` + fonction pure dans `lib/validate.ts`, pas de `react-hook-form` |
-| Premier chargement | **`useEffect` client** dans `page.tsx` ; Server Component (bonus B6) **écarté** |
+**Consigne d'origine :** « Crée le workspace npm racine et le package shared/ avec ses types. »
 
 ## Ce qui a été fait
 
-1. `architecture.md` :
-   - nouvelle section `## Formulaires — DÉCIDÉ` (état local + validation pure, et pourquoi
-     `react-hook-form` ne se justifie pas pour quatre champs) ;
-   - nouvelle section `## Premier chargement des données — DÉCIDÉ` (le store reste l'unique
-     source de vérité, B6 écarté) ;
-   - table « Ce qui a été écarté » enrichie des deux options refusées, avec leur raison ;
-   - **registre des 16 décisions** avec une raison en une ligne par décision, et section
-     « Décisions ouvertes » vidée (aucune).
-2. `frontend.md` : sections `## Chargement initial` et `## Validation côté client` (limites
-   alignées sur `db.md` : titre 1–120, description ≤ 2000).
-3. `state.md` : `fetchTasks` appelée une seule fois, depuis `page.tsx`.
-4. `progress.md` : acquis complétés, « Décisions ouvertes » → aucune.
-5. `roadmap.md` : B6 marqué **écarté** avec sa raison, ligne de journal.
+1. `package.json` racine : `private`, `engines.node >= 20`, `workspaces: ["backend",
+   "frontend", "shared"]`, et deux scripts de confort `dev:api` / `dev:web` qui délèguent aux
+   workspaces.
+2. `shared/package.json` : `name: "@kanban/shared"`, `private`, `types` + `exports`
+   pointant sur `index.ts` — **aucun build**.
+3. `shared/index.ts` : `TaskStatus`, `TaskPriority` (unions miroirs des enums Prisma), `User`,
+   `Task`, `CreateTaskInput`, `UpdateTaskInput` (`Partial<CreateTaskInput>`), `TaskFilters`.
+   Aucun code exécutable, uniquement des `type` / `interface`.
+4. `npm install` à la racine : lockfile créé, `node_modules/@kanban/shared` lié vers `shared/`.
 
 ## Fichiers touchés
 
-- `agents/architecture.md`, `agents/frontend.md`, `agents/state.md`,
-  `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md`
+- `package.json`, `package-lock.json`, `shared/package.json`, `shared/index.ts` (créés)
+- `agents/commands.md`, `agents/api.md`, `agents/architecture.md`, `agents/progress.md`,
+  `agents/roadmap.md`, `agents/last-work.md` (doc)
 
 ## Décisions prises
 
-Aucune par l'agent : les deux arbitrages viennent du donneur d'ordre. Les 16 lignes du
-registre reprises de travaux antérieurs ont été relues une par une pour vérifier que chacune
-a bien une raison réelle.
+Elles découlent des documents déjà validés ; aucune n'ouvre de nouveau choix :
+
+- Trois workspaces déclarés alors que `backend/` et `frontend/` n'existent pas encore : npm
+  l'accepte (vérifié), et cela évite de retoucher le fichier à chaque scaffold.
+- `assignee` **non imbriqué** dans `Task` : le front résout l'utilisateur via les `users` déjà
+  en store. Consigné en `PROPOSÉ` dans `api.md`, **à confirmer au moment d'écrire le service**.
+- Pas de `tsconfig.json` dans `shared/` : le package est consommé via le `tsconfig` de chaque
+  application, un fichier de plus n'apporterait rien.
 
 ## Vérifications
 
-- `grep` sur `À DÉCIDER` : plus aucune décision en attente dans `agents/`.
-- Contrôle de cohérence des limites de validation avec `db.md` (titre 1–120, description
-  ≤ 2000) : identiques, pas de contradiction front/back.
-- Relecture du registre : 16 lignes, aucune décision sans raison.
+- `npm install` : code 0, `node_modules/@kanban/shared -> ../../shared`.
+- `tsc --noEmit --strict` sur un fichier temporaire qui importe `@kanban/shared` : code 0, donc
+  la résolution du package et des types fonctionne sans configuration de transpilation.
+- Test négatif : `status: 'ARCHIVED'` dans un `CreateTaskInput` → `error TS2322`, le contrôle
+  attrape bien les divergences d'enum.
+- Fichier temporaire supprimé, `git status` propre côté code.
 
 ## Points ouverts
 
-- Push vers `origin` toujours en attente d'un moyen d'authentification (voir `progress.md`).
-- Prochaine étape proposée, non entamée : workspace npm racine + package `shared/`.
+- Forme exacte de la réponse de `GET /tasks` (avec ou sans `assignee`) à confirmer avec le
+  donneur d'ordre lors du service.
+- Push vers `origin` toujours en attente d'authentification.
+- Prochaine étape proposée, non entamée : scaffold backend NestJS + Prisma (A1, A2).

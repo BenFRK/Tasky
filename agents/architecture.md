@@ -28,9 +28,13 @@ désynchronisation. npm workspaces suffit : pas d'outil de build de monorepo à 
 
 ```
 shared/
-  package.json    # { "name": "@kanban/shared", "types": "index.ts", "private": true }
-  index.ts        # Task, User, TaskStatus, TaskPriority, DTO types
+  package.json    # name, private, types: index.ts, exports types-only
+  index.ts        # Task, User, TaskStatus, TaskPriority, CreateTaskInput, UpdateTaskInput, TaskFilters
 ```
+
+Vérifié : `npm install` à la racine lie `node_modules/@kanban/shared` vers `shared/`, et un
+consommateur qui écrit `import type { Task } from '@kanban/shared'` compile en `--strict`
+sans `tsconfig` intermédiaire ni `transpilePackages`.
 
 **Règles :**
 

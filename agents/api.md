@@ -23,6 +23,11 @@
 
 Pas de `POST`/`PATCH`/`DELETE` sur `/users` : le PDF exclut la gestion des utilisateurs.
 
+**Forme de `Task` en réponse** — `PROPOSÉ`, à confirmer à l'implémentation du service : la
+tâche est renvoyée **sans `assignee` imbriqué**, à l'image de la table. Le front connaît déjà
+tous les utilisateurs (chargés une fois par `fetchTasks`), il résout l'initial et le nom à
+partir de `assigneeId`. Cela évite de sérialiser deux fois la même personne dans la liste.
+
 ### Santé
 
 `GET /health` → `200 { status: 'ok' }` — utile pour vérifier le démarrage en développement.

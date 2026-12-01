@@ -17,7 +17,16 @@ npm install          # installe les trois packages et lie @kanban/shared
 ```
 
 `shared/` n'a **aucune étape de build** : c'est un package de types, résolu directement en
-TypeScript via le lien du workspace.
+TypeScript via le lien du workspace (`node_modules/@kanban/shared` → `shared/`).
+
+Scripts de confort à la racine, disponibles dès que les deux applications existent :
+
+| Script | Effet |
+| --- | --- |
+| `npm run dev:api` | `npm run start:dev --workspace backend` |
+| `npm run dev:web` | `npm run dev --workspace frontend` |
+
+`package-lock.json` est versionné : il fige l'arbre de dépendances commun aux trois packages.
 
 ## Backend (`backend/`)
 
