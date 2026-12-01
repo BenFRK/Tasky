@@ -36,6 +36,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   pourquoi n'est pas évident, pas d'attribution IA dans les commits (règle n°10).
 - Historique Git démarré : premier commit sur `main` contenant le `.gitignore` et toute la
   documentation, avant la première ligne de code.
+- Formulaire : **manuel** (`useState` + `lib/validate.ts`), sans `react-hook-form`.
+- Premier chargement : **`useEffect` client** dans `page.tsx` ; Server Component (B6) écarté.
+- Les 16 décisions et leurs raisons sont regroupées dans le registre de `architecture.md`.
 
 ## Bloqueurs
 
@@ -51,7 +54,4 @@ Non entamé : attend l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 
-| Sujet | Où c'est suivi |
-| --- | --- |
-| `react-hook-form` vs formulaire manuel | `architecture.md` |
-| Premier chargement `useEffect` vs Server Component (B6) | `architecture.md` |
+Aucune. Les décisions prises sont dans le registre de `architecture.md`, avec leur raison.

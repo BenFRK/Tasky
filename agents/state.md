@@ -38,6 +38,9 @@ type UIState = {
 Actions complémentaires (UI, pas dans la liste imposée) : `setFilters`, `resetFilters`,
 `openModal(taskId?)`, `closeModal`.
 
+`fetchTasks` est appelée **une seule fois**, depuis le `useEffect` de `page.tsx` au montage
+(voir `frontend.md`). Aucun autre composant ne déclenche de chargement.
+
 **Décision** — `moveTask` et `assignTask` n'appellent pas `updateTask` en interne mais passent
 par le même helper privé `patchTask` : signature imposée respectée sans dupliquer le rollback.
 

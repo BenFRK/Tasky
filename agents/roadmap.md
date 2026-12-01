@@ -63,7 +63,7 @@
 | B3 | `docker-compose.yml` | `BONUS` | |
 | B4 | Swagger | `BONUS` | Documentation d'API déjà tenue dans `api.md` |
 | B5 | Pagination / tri côté API | `BONUS` | Le seed est petit, valeur faible |
-| B6 | Server Component pour le premier chargement | `BONUS` | Conflit possible avec le parsing d'URL, à évaluer |
+| B6 | Server Component pour le premier chargement | `BONUS` | **Écarté** : hydrater le store depuis le serveur dupliquerait les tâches (F12) ; le store reste l'unique source de vérité |
 
 ## Ordre de travail retenu
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Décisions tranchées et justifiées : formulaire **manuel** (pas de `react-hook-form`) et premier chargement par **`useEffect` client** (B6 écarté) ; registre des décisions ajouté à `architecture.md` |
 | 2026-12-01 | Remote `origin` déclaré vers `github.com/BenFRK/Tasky` (dépôt public, vide) ; push en attente d'un moyen d'authentification |
 | 2026-12-01 | Dépôt Git initialisé sur `main` : `.gitignore` racine + premier commit `chore(agents)` regroupant la documentation |
 | 2026-12-01 | Règle n°10 ajoutée : rédaction des commits (français, `type(scope): message`, corps si nécessaire, aucune attribution IA dans les messages) |

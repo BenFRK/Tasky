@@ -87,6 +87,28 @@ Détail du schéma : `db.md`.
 Next.js **App Router**, page unique, composants client pour l'interactivité, Zustand pour
 l'état client. Détail : `frontend.md` et `state.md`.
 
+## Formulaires — `DÉCIDÉ`
+
+**État de formulaire manuel** (`useState` local dans `TaskForm`) + une fonction pure de
+validation dans `lib/validate.ts`. Pas de `react-hook-form`.
+
+**Raison** : le formulaire compte quatre champs (titre, priorité, description, assigné).
+`react-hook-form` apporte surtout du confort au-delà d'une dizaine de champs ; ici il ajoute
+une dépendance à justifier dans le README sans bénéfice mesurable. La validation en fonction
+pure reste testable sans DOM et les messages d'erreur français sont maîtrisés à la main.
+
+## Premier chargement des données — `DÉCIDÉ`
+
+**`useEffect` dans `page.tsx`** (composant client) qui appelle `fetchTasks()` du store, avec
+`isLoading` / `error` / liste vide gérés par le store. Le Server Component (bonus B6) est
+**écarté**.
+
+**Raison** : le PDF impose Zustand comme porteur de l'état. Un Server Component devrait
+réinjecter les tâches dans le store — soit par un `set` dans un effet (double rendu et
+hydratation fragile), soit par props initiales, ce qui ferait vivre les tâches à deux endroits
+et contredirait l'exigence « tâches filtrées dérivées, pas de double stockage » (F12). B6 étant
+un bonus, il ne justifie pas ce compromis.
+
 ## Style — `DÉCIDÉ`
 
 **Tailwind CSS**, simple et efficace : utilitaires directement dans le JSX, aucun fichier CSS
@@ -116,9 +138,34 @@ sacrifier la lisibilité des composants.
 | Drag & drop `@dnd-kit` | Bonus. Les boutons ← / → couvrent l'exigence obligatoire avec beaucoup moins de code. |
 | Authentification | Explicitement hors périmètre. |
 | Tests de composants exhaustifs | Le PDF demande ≥ 2 tests front ; la couverture ciblée suffit. |
+| `react-hook-form` | Quatre champs seulement : `useState` + validation pure suffisent, sans dépendance à expliquer. |
+| Server Component pour le premier chargement (B6) | Le store doit rester l'unique source de vérité ; hydrater depuis le serveur dupliquerait les tâches (F12). C'est un bonus. |
 
-## Décisions ouvertes — `À DÉCIDER`
+## Registre des décisions
 
-- Librairie de formulaires (react-hook-form) ou état de formulaire manuel (`useState` local
-dans `TaskForm`).
-- Rendu du premier chargement : `useEffect` côté client, ou Server Component (bonus B6).
+Toutes les décisions arrêtées à ce jour, avec leur raison en une ligne. Les sections ci-dessus
+détaillent celles qui le méritent.
+
+| # | Décision | Raison |
+| --- | --- | --- |
+| 1 | Monorepo **npm workspaces** (`backend`, `frontend`, `shared`) | Le PDF exige des types partagés ou alignés ; un seul `npm install` à la racine et aucun outil de build de monorepo à ajouter. |
+| 2 | `shared/` = **types uniquement**, importés en `import type`, sans build | La dépendance est effacée à la compilation : ni bundler, ni `transpilePackages`, ni versionnage. |
+| 3 | Constantes d'exécution (libellés FR, couleurs) **hors de `shared/`** | `shared/` doit rester sans code exécutable ; ce sont des choix de présentation dont le backend n'a pas besoin. |
+| 4 | **Tailwind CSS**, tokens de design limités, pas de librairie UI | Rend un écran propre et responsive en peu de code, sans JS de composants à charger. |
+| 5 | **Next.js App Router**, page unique, composants client | Un seul écran interactif : ni routage complexe, ni rendu serveur à orchestrer. |
+| 6 | **Zustand** comme unique source de vérité de l'état client | Imposé par le PDF ; évite la double source (état local + store) et rend `moveTask` optimiste simple à raisonner. |
+| 7 | **SQLite via Prisma** | Aucun serveur à installer, le projet démarre avec une migration ; le code reste portable vers PostgreSQL en changeant le provider. |
+| 8 | **Modules Nest classiques** (`tasks`, `users`, `prisma`) | Deux ressources et un CRUD : une architecture en couches ajouterait de l'indirection sans bénéfice mesurable. |
+| 9 | **ValidationPipe global** `whitelist` + `forbidNonWhitelisted` + `transform` | Exigé par le PDF ; garantit des 400 lisibles et homogènes, et refuse les champs inconnus. |
+| 10 | Changement de statut par **boutons ← / →** plutôt que glisser-déposer | Couvre l'exigence avec beaucoup moins de code et reste utilisable au clavier comme sur mobile. |
+| 11 | **`PATCH /tasks/:id`** avec `status`, pas de route `move` dédiée | Le changement de colonne est une modification de tâche : une route en moins, un contrat en moins. |
+| 12 | Filtre **`assigneeId=none`** pour les tâches non assignées | Un filtre par identifiant ne peut pas exprimer « personne » ; ce cas est traité explicitement côté service. |
+| 13 | **Formulaire manuel** (`useState` + `lib/validate.ts`), pas de `react-hook-form` | Quatre champs : la librairie ajoute une dépendance sans bénéfice mesurable, la validation pure reste testable. |
+| 14 | **Premier chargement par `useEffect` client**, Server Component (B6) écarté | Le store doit rester l'unique source de vérité ; le Server Component dupliquerait les tâches (F12). |
+| 15 | **Documentation IA dans `agents/`**, `AGENTS.md` comme protocole | La doc doit survivre à l'agent qui l'a écrite : un point d'entrée court et des fichiers par domaine sont plus fiables qu'un seul gros fichier. |
+| 16 | **Commits en français**, `type(scope): message`, aucune attribution IA | Rendu francophone et historique lisible ; l'usage d'IA est déclaré une seule fois dans le README (R6). |
+
+## Décisions ouvertes
+
+Aucune. Toute nouvelle question non tranchée se note `À DÉCIDER` ici, avec ses options, avant
+d'être implémentée.

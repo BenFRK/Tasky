@@ -5,46 +5,55 @@
 
 ## Tâche
 
-Déclarer le dépôt distant puis pousser `main`.
+Trancher les deux décisions ouvertes du front, puis consigner **toutes** les décisions prises
+avec leur raison.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** remote `origin` = `https://github.com/BenFRK/Tasky.git` ; push
-demandé, puis relancé après un échec attribué à la connexion.
+**Consignes d'origine :** « Fais l'option 3 : on tranche react-hook-form et le mode de premier
+chargement », puis « Note toutes les décisions prises avec leur raison ».
+
+## Arbitrages reçus
+
+| Question | Réponse du donneur d'ordre |
+| --- | --- |
+| Formulaire | **Manuel** : `useState` dans `TaskForm` + fonction pure dans `lib/validate.ts`, pas de `react-hook-form` |
+| Premier chargement | **`useEffect` client** dans `page.tsx` ; Server Component (bonus B6) **écarté** |
 
 ## Ce qui a été fait
 
-1. `git remote add origin https://github.com/BenFRK/Tasky.git` — vérifié par `git remote -v`.
-2. `git ls-remote --heads origin` : dépôt distant **vide**, aucune branche, prêt à recevoir
-   `main`.
-3. `git push -u origin main` tenté **deux fois** (dont une après relance demandée) : même
-   échec, `fatal: could not read Username for 'https://github.com'`, code 128.
-4. Diagnostic de l'environnement : `gh` absent, `credential.helper` vide, `GIT_ASKPASS` vide,
-   aucune variable de type token, seuls les helpers `store` / `cache` de Git sont présents
-   mais non configurés. Aucune couche d'authentification disponible.
+1. `architecture.md` :
+   - nouvelle section `## Formulaires — DÉCIDÉ` (état local + validation pure, et pourquoi
+     `react-hook-form` ne se justifie pas pour quatre champs) ;
+   - nouvelle section `## Premier chargement des données — DÉCIDÉ` (le store reste l'unique
+     source de vérité, B6 écarté) ;
+   - table « Ce qui a été écarté » enrichie des deux options refusées, avec leur raison ;
+   - **registre des 16 décisions** avec une raison en une ligne par décision, et section
+     « Décisions ouvertes » vidée (aucune).
+2. `frontend.md` : sections `## Chargement initial` et `## Validation côté client` (limites
+   alignées sur `db.md` : titre 1–120, description ≤ 2000).
+3. `state.md` : `fetchTasks` appelée une seule fois, depuis `page.tsx`.
+4. `progress.md` : acquis complétés, « Décisions ouvertes » → aucune.
+5. `roadmap.md` : B6 marqué **écarté** avec sa raison, ligne de journal.
 
 ## Fichiers touchés
 
-- `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md` (trace)
+- `agents/architecture.md`, `agents/frontend.md`, `agents/state.md`,
+  `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md`
 
 ## Décisions prises
 
-Aucune : le push a été autorisé explicitement, il bloque sur un moyen d'authentification
-absent. Aucune solution de contournement n'a été choisie unilatéralement (pas de clé
-générée, pas de token réclamé, pas de remote réécrit en SSH sans accord).
+Aucune par l'agent : les deux arbitrages viennent du donneur d'ordre. Les 16 lignes du
+registre reprises de travaux antérieurs ont été relues une par une pour vérifier que chacune
+a bien une raison réelle.
 
 ## Vérifications
 
-- `git remote -v` : `origin` correctement en fetch et push.
-- `git ls-remote --heads origin` : sortie vide, code 0 → dépôt distant joignable en lecture
-  et dépourvu de branches. Le réseau va bien, seul le **push** est bloqué.
-- `git log --oneline` : 3 commits locaux prêts à partir.
+- `grep` sur `À DÉCIDER` : plus aucune décision en attente dans `agents/`.
+- Contrôle de cohérence des limites de validation avec `db.md` (titre 1–120, description
+  ≤ 2000) : identiques, pas de contradiction front/back.
+- Relecture du registre : 16 lignes, aucune décision sans raison.
 
 ## Points ouverts
 
-- **Push en attente.** Prochaines options, au choix du donneur d'ordre :
-  1. fournir un PAT GitHub (jeton « repo »), utilisé une seule fois pour `git push` ;
-  2. générer une paire de clés SSH dans cet environnement, la clé publique étant ajoutée
-     par le donneur d'ordre sur GitHub (aucun secret partagé) ;
-  3. pousser depuis la machine du donneur d'ordre.
-- Le collaborateur `famenontsoaralahady@gmail.com` n'est **pas** à ajouter : le dépôt est
-  public, donc R8 se limite au push réussi.
+- Push vers `origin` toujours en attente d'un moyen d'authentification (voir `progress.md`).
+- Prochaine étape proposée, non entamée : workspace npm racine + package `shared/`.

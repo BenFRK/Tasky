@@ -83,6 +83,30 @@ lisent et écrivent via le store.
 | Liste vide | dérivé (compteur = 0) | `EmptyState` par colonne |
 | Aucun résultat de filtre | dérivé | Message distinct de « liste vide » : préciser que les filtres excluent tout, avec un bouton « Réinitialiser » |
 
+## Chargement initial — `DÉCIDÉ`
+
+`page.tsx` est un composant client (`'use client'`) : un `useEffect` au montage appelle
+`fetchTasks()` **une seule fois**, qui charge tâches et utilisateurs. Aucun Server Component
+pour l'amorçage — bonus B6 écarté, voir `architecture.md`.
+
+**Pourquoi** : le store Zustand reste l'unique source de vérité ; un Server Component
+devrait réinjecter les données dans le store et les ferait vivre à deux endroits.
+
+## Validation côté client
+
+Réalisée par `lib/validate.ts`, une fonction pure qui renvoie les erreurs par champ. Mêmes
+limites que le backend, pour que le client ne laisse jamais passer ce que l'API refusera :
+
+| Champ | Règle |
+| --- | --- |
+| `title` | requis après `trim`, 1–120 caractères |
+| `description` | optionnel, ≤ 2000 caractères |
+| `priority` | `LOW` \| `MEDIUM` \| `HIGH` |
+| `assigneeId` | optionnel (`null` autorisé) |
+
+Affichage : message sous le champ, en français, et bordure d'erreur ; le bouton de soumission
+reste actif mais le submit est bloqué tant que des erreurs subsistent.
+
 ## Responsive
 
 - **Mobile (< 768px)** : colonnes empilées verticalement, une par section, avec en-tête
