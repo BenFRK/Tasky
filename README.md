@@ -3,11 +3,10 @@
 API REST **NestJS + Prisma + SQLite** et interface **Next.js + Zustand** pour un board à trois
 colonnes (À faire, En cours, Terminé).
 
-> **État du projet.** L'API est terminée et testée (CRUD, utilisateurs, filtres, validation,
-> 10 tests). L'interface est **amorcée** : workspace Next.js + Tailwind, client HTTP, store
-> Zustand complet et page affichant les trois colonnes avec leurs compteurs. Les cartes, la
-> toolbar (recherche/filtres), la modale et les tests front restent à écrire. Ce README est mis
-> à jour au fil de l'avancement.
+> **État du projet.** API complète et testée (10 tests) ; interface fonctionnelle (board à
+> trois colonnes, création/modification, déplacement, suppression confirmée, recherche et
+> filtre, états de chargement/erreur/vide) et testée (8 tests). Reste la vérification
+> visuelle sur mobile, puis la finalisation de ce README.
 
 **Stack imposée respectée :** Next.js (App Router), React, TypeScript, Zustand · NestJS,
 TypeScript · base relationnelle via Prisma (SQLite ici, PostgreSQL en changeant une ligne).
@@ -71,12 +70,10 @@ Vérification rapide : `GET http://localhost:3001/health` → `{"status":"ok"}`.
 ## Tester
 
 ```bash
-npm test        --workspace backend   # 5 tests unitaires (Prisma mocké, sans base)
+npm test         --workspace backend   # 5 tests unitaires (Prisma mocké, sans base)
 npm run test:e2e --workspace backend   # 5 tests e2e (Jest + Supertest)
+npm test         --workspace frontend  # 8 tests (store Zustand + TaskCard, API mockée)
 ```
-
-Les tests de l'interface (store et composant) arrivent avec les composants du board :
-le store, la validation et les formats sont déjà écrits et prêts à être testés.
 
 Les tests e2e utilisent une base **dédiée** `backend/prisma/test.db`, recréée à chaque
 exécution puis supprimée : la base de développement n'est jamais touchée.

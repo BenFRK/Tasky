@@ -1,6 +1,6 @@
 # Stratégie de tests
 
-> Statut : `EN COURS` — backend fait (5 unitaires + 5 e2e, tous verts) ; front à écrire.
+> Statut : `FAIT` — backend 5 unitaires + 5 e2e, front 8 tests ; tous verts.
 > **Tout test ajouté ou supprimé met ce fichier à jour.**
 
 ## Exigences du PDF — non négociables
@@ -52,10 +52,13 @@ Base SQLite de test dédiée, remise à zéro avant la suite. Parcours :
 
 | Fichier | Type | Contenu |
 | --- | --- | --- |
-| `taskStore.test.ts` | store Zustand | `fetchTasks` remplit le state ; `moveTask` met à jour immédiatement puis **rollback** si l'API échoue ; `selectFilteredTasks` filtre par recherche + statut |
-| `TaskCard.test.tsx` | composant | Rend titre, badge de priorité et initiales ; le clic sur → déclenche `moveTask` |
+| `taskStore.test.ts` | store Zustand | `fetchTasks` remplit tâches + utilisateurs et pose `error` en échec ; `moveTask` met à jour immédiatement puis **rollback** ; version renvoyée par l'API en succès ; `selectFilteredTasks` combine recherche + statut + assignation |
+| `TaskCard.test.tsx` | composant | Rend titre, priorité et assigné ; flèche ← désactivée en première colonne ; clic sur → déplace via le store |
 
-`lib/api.ts` est mocké dans les tests de store (`jest.mock`) : aucun appel réseau réel.
+`FAIT` — `frontend/__tests__/`, **8 tests verts** via `npm test --workspace frontend`.
+`lib/api.ts` est mocké (`jest.mock('@/lib/api')`) : aucun appel réseau réel. Configuration :
+`jest.config.mjs` (transform SWC de `next/jest`, environnement jsdom, alias `@/*`),
+`jest.setup.ts` (`@testing-library/jest-dom`).
 
 ## Ce qu'on ne teste pas
 

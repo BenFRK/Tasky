@@ -74,6 +74,7 @@ export const useTaskStore = create<TaskStore>()((set, get) => ({
     }
   },
 
+  /** Erreur **relancée** : le formulaire reste ouvert et affiche le message. */
   addTask: async (input) => {
     try {
       const created = await api.createTask(input)
@@ -81,15 +82,18 @@ export const useTaskStore = create<TaskStore>()((set, get) => ({
       set((state) => ({ tasks: [created, ...state.tasks], error: null }))
     } catch (error) {
       set({ error: toMessage(error) })
+      throw error
     }
   },
 
+  /** Erreur **relancée**, comme `addTask`. */
   updateTask: async (id, patch) => {
     try {
       const updated = await api.updateTask(id, patch)
       set((state) => ({ tasks: replaceTask(state.tasks, updated), error: null }))
     } catch (error) {
       set({ error: toMessage(error) })
+      throw error
     }
   },
 

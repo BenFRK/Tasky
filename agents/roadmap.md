@@ -26,20 +26,20 @@
 | --- | --- | --- |
 | F1 | Scaffolding Next.js (App Router) + TypeScript | `FAIT` |
 | F2 | Trois colonnes avec compteur en en-tête | `FAIT` — colonnes et compteurs en place, cartes à venir |
-| F3 | Carte : titre, badge priorité, extrait description, assigné (initiales) | `À FAIRE` |
-| F4 | Formulaire modale/panneau création + édition, choix de l'assigné | `À FAIRE` |
-| F5 | Validation côté client | `À FAIRE` |
-| F6 | Changement de statut (boutons ← / →) | `À FAIRE` |
-| F7 | Suppression avec confirmation | `À FAIRE` |
-| F8 | Recherche par titre + filtre par personne assignée | `À FAIRE` |
-| F9 | États chargement / erreur / liste vide | `EN COURS` — présents dans les colonnes, à affiner avec les cartes |
+| F3 | Carte : titre, badge priorité, extrait description, assigné (initiales) | `FAIT` |
+| F4 | Formulaire modale/panneau création + édition, choix de l'assigné | `FAIT` |
+| F5 | Validation côté client | `FAIT` |
+| F6 | Changement de statut (boutons ← / →) | `FAIT` |
+| F7 | Suppression avec confirmation | `FAIT` |
+| F8 | Recherche par titre + filtre par personne assignée | `FAIT` |
+| F9 | États chargement / erreur / liste vide | `FAIT` — chargement, erreur + réessayer, vide, et « aucun résultat de filtre » distinct |
 | F10 | Zustand porte tâches, utilisateurs, filtres, modale | `FAIT` |
 | F11 | Actions typées `fetchTasks`, `addTask`, `updateTask`, `moveTask`, `assignTask`, `deleteTask` | `FAIT` |
 | F12 | Tâches filtrées dérivées par sélecteurs (pas de double stockage) | `FAIT` |
 | F13 | Changement de statut optimiste + rollback | `FAIT` (`moveTask`, test à écrire) |
 | F14 | Types alignés avec le backend | `FAIT` — tout vient de `@kanban/shared` en `import type` |
-| F15 | Mise en page utilisable sur mobile | `EN COURS` — colonnes empilées, à vérifier avec les cartes |
-| F16 | ≥ 2 tests : store + composant | `À FAIRE` |
+| F15 | Mise en page utilisable sur mobile | `EN COURS` — colonnes empilées et modale plein écran codées, **vérification visuelle à faire** |
+| F16 | ≥ 2 tests : store + composant | `FAIT` — 8 tests (store + `TaskCard`) |
 
 ## Obligatoire — Rendu
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Composants du board : cartes (badge, extrait, initiales, ← / →, modifier, supprimer), colonnes, toolbar (recherche + filtre assigné), modale création/édition, confirmation de suppression ; 8 tests front verts |
 | 2026-12-01 | Frontend scaffoldé : Next.js 15 + Tailwind 3.4, `lib/` (api, validate, format, constants, cn), store Zustand complet avec sélecteurs dérivés, page affichant les 3 colonnes et leurs compteurs |
 | 2026-12-01 | Audit de conformité backend vs PDF : script `start:prod` manquant ajouté (référencé par la doc), CORS et recherche insensible à la casse vérifiés au runtime ; README rédigé |
 | 2026-12-01 | Tests backend : 5 unitaires (service mocké) + 5 e2e (base `test.db` jetable), tous verts ; A11 et A12 clos |

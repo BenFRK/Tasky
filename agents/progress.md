@@ -19,7 +19,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
 | Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
-| Frontend Next.js + Zustand (F1 → F16) | `EN COURS` — scaffold, `lib/` et store faits ; composants du board à écrire |
+| Frontend Next.js + Zustand (F1 → F16) | `EN COURS` — F1–F14 et F16 faits ; reste la vérification visuelle (F15) |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
 
@@ -66,16 +66,22 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Acquis
 
-- Frontend amorcé : workspace `frontend/` (Next 15 App Router, Tailwind 3.4, React 19,
-  Zustand 5), `lib/api.ts` comme seul point HTTP, store complet (6 actions imposées +
-  filtres/modale) et sélecteurs dérivés sans copie. `page.tsx` charge une fois et affiche
-  les trois colonnes avec compteurs, chargement, erreur et état vide.
+- Frontend fonctionnel : workspace `frontend/` (Next 15 App Router, Tailwind 3.4,
+  React 19, Zustand 5), `lib/api.ts` comme seul point HTTP, store complet (6 actions
+  imposées + filtres/modale) et sélecteurs dérivés sans copie.
+- Board complet : cartes (titre, badge de priorité, extrait, initiales, ← / →, modifier,
+  supprimer confirmé), colonnes avec compteur, toolbar (recherche + filtre assigné),
+  modale création/édition validée côté client, états chargement / erreur / vide / aucun
+  résultat.
+- Front testé : 8 tests Jest + Testing Library (`taskStore`, `TaskCard`), API mockée.
+- **Reste à vérifier visuellement** (navigateur) : rendu des cartes après chargement et
+  mise en page mobile.
 
 ## Prochaine étape proposée
 
-Écrire les composants du board : `TaskCard` (titre, badge, extrait, initiales, ← / →),
-`Column` avec ses cartes, la toolbar (recherche + filtres) puis la modale création/édition
-et la confirmation de suppression (F3 → F9). Non entamé : attend l'accord du donneur d'ordre.
+Vérifier le board dans un navigateur (chargement réel, déplacement, modale, mobile), puis
+finaliser le README (commandes front, temps total) et pousser le dépôt. Non entamé : attend
+l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 

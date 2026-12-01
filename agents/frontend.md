@@ -1,8 +1,8 @@
 # Frontend — Next.js
 
-> Statut : `EN COURS` — scaffold, `lib/` et store **faits** ; composants (`components/**`)
-> et page complète à écrire. **Toute modification de structure ou de composant met ce
-> fichier à jour.**
+> Statut : `EN COURS` — scaffold, `lib/`, store, composants du board, toolbar, modale et
+> tests **faits** ; reste la vérification visuelle et le glisser-déposer (bonus).
+> **Toute modification de structure ou de composant met ce fichier à jour.**
 
 ## Organisation — `DÉCIDÉ` (implémentée en partie)
 
@@ -59,10 +59,17 @@ ne fait que composer ; toute la logique d'état est dans le store, testable sans
   `tailwind.config.ts`, `tsconfig.json`, `.env.example`.
 - `lib/api.ts`, `lib/cn.ts`, `lib/constants.ts`, `lib/format.ts`, `lib/validate.ts`.
 - `store/taskStore.ts` (toutes les actions et sélecteurs de `state.md`).
-- `page.tsx` amorce le store (un `useEffect` + ref anti-double-appel) et affiche les trois
-  colonnes avec leur compteur, plus les états chargement / erreur / vide. Les cartes,
-  la toolbar et la modale restent à écrire, ainsi que `components/**` et `__tests__/**`.
-- Version installée : Next 15.5, React 19, Zustand 5, Tailwind 3.4.
+- `page.tsx` amorce le store (un `useEffect` + ref anti-double-appel) et compose
+  `Toolbar`, `ErrorBanner`, `Board` et `TaskModal`.
+- `components/` : `ui/` (`Button`, `Badge`, `Avatar`, `Spinner`, `EmptyState`,
+  `ErrorBanner`), `board/` (`Board`, `Column`, `TaskCard`, `TaskModal`, `TaskForm`,
+  `ConfirmDelete`), `toolbar/` (`Toolbar`).
+- `__tests__/` : `taskStore.test.ts` et `TaskCard.test.tsx` (8 tests verts).
+- Version installée : Next 15.5, React 19, Zustand 5, Tailwind 3.4, Jest 29 + Testing
+  Library 16.
+
+`selectHasActiveFilters` est la seule définition de « filtre actif » : `Column` et
+`Toolbar` s'y réfèrent, aucune comparaison dupliquée.
 
 ## Composants — responsabilités
 
