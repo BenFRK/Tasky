@@ -57,8 +57,8 @@ explicitement.
   c'est ce que la documentation décrivait déjà.
 - **README rédigé maintenant, avec un état honnête** : la partie API est décrite et vérifiée,
   l'interface est annoncée comme non commencée plutôt que documentée à l'avance sur du vide.
-- **Temps passé exprimé en heures mesurées** (≈ 2 h du premier commit aux tests) plutôt qu'en
-  estimation vague ; à actualiser après le frontend.
+- **Temps passé calculé sur l'historique Git** (≈ 2 h du premier commit aux tests) plutôt
+  qu'estimé au ressenti ; à actualiser après le frontend.
 
 ## Points ouverts
 
