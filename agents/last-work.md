@@ -5,64 +5,65 @@
 
 ## Tâche
 
-Auditer la conformité du backend au PDF, corriger les écarts, puis rédiger le `README.md`.
+Scaffolder le frontend Next.js avec Tailwind et le store Zustand.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « À propos du backend vérifie s'il y a quelque chose qui manque ou qui
-n'est pas conforme au PDF, et si tout est bon là seulement tu écris le README. »
-
-## Audit — exigences du PDF
-
-| Exigence PDF | État | Vérification |
-| --- | --- | --- |
-| Lister, créer, consulter, modifier, supprimer | conforme | 5 routes, exercées au curl et en e2e |
-| Passer d'une colonne à l'autre | conforme | `PATCH` `status` |
-| Titre, statut, priorité, description optionnelle, assigné optionnel | conforme | schéma + DTO + défauts `TODO`/`MEDIUM` |
-| Table `users` liée aux tâches, utilisateurs présents au lancement, récupérables | conforme | seed 4 utilisateurs, `GET /users` |
-| Filtre statut, filtre assigné, recherche titre | conforme | y compris `assigneeId=none` |
-| `class-validator` + `ValidationPipe` global, 400 lisibles | conforme | 400 sur titre vide, enum, champ inconnu, longueur |
-| Codes 201 / 204 / 400 / 404 | conforme | tous observés |
-| CORS activé | conforme | préflight `204` + `Access-Control-Allow-Origin` sur `localhost:3000`, aucune en-tête pour une origine inconnue |
-| ≥ 3 unitaires + ≥ 1 e2e | conforme | 5 + 5 |
-
-**Écart réel trouvé :** le script `start:prod` était référencé par `agents/commands.md` mais
-n'existait pas dans `backend/package.json`. Ajouté (`node dist/main.js`) et vérifié au runtime.
-
-**Écart hors backend :** le workspace `frontend/` n'existe pas, donc `npm run dev:web` échoue.
-Le README ne peut pas encore documenter les commandes de l'interface ; la section le dit
-explicitement.
+**Consigne d'origine :** « Scaffolde le frontend Next.js avec Tailwind et le store Zustand. »
 
 ## Ce qui a été fait
 
-1. `backend/package.json` : ajout de `start:prod`.
-2. Vérifications runtime : `npm run build` puis `npm run start:prod`, `GET /health` → 200,
-   préflight CORS accepté depuis `http://localhost:3000` et refusé depuis `evil.example`,
-   `?search=zustand` trouve « Brancher le store Zustand sur l'API » (insensible à la casse).
-3. `README.md` : pitch, état du projet, structure, prérequis, installation, tableau des
-   variables d'environnement, commandes, modèle de données et règles de validation, tableau des
-   routes, choix techniques et raisons, tests, usage d'IA, temps passé, axes d'amélioration.
-4. Les commandes écrites dans le README ont été **exécutées depuis la racine** : `npm test
-   --workspace backend` (5/5), `npm run test:e2e --workspace backend` (5/5),
-   `npm run db:seed --workspace backend` (« The seed command has been executed »).
+1. Workspace `frontend/` : `package.json` (Next 15.5, React 19, Zustand 5, Tailwind 3.4),
+   `tsconfig.json` strict avec alias `@/*`, `next.config.ts`, `postcss.config.mjs`,
+   `tailwind.config.ts` (tokens `status.*` et `priority.*`), `.env.example`
+   (`NEXT_PUBLIC_API_URL`).
+2. `app/` : `layout.tsx` (lang fr, métadonnées), `globals.css` (directives Tailwind + fond),
+   `page.tsx` (`'use client'`) qui amorce le store une seule fois via `useEffect` + `useRef`
+   (contre le double appel du StrictMode).
+3. `lib/` : `api.ts` (seul module HTTP, une fonction par route, erreurs Nest traduites en
+   phrase lisible), `constants.ts` (`COLUMNS`, `PRIORITY_META`, `PRIORITY_OPTIONS`,
+   `STATUS_ORDER`), `validate.ts` (mêmes limites que le backend), `format.ts`
+   (initiales, extrait), `cn.ts`.
+4. `store/taskStore.ts` : tâches, utilisateurs, `isLoading`, `error`, filtres, modale,
+   `pendingTaskIds` ; les 6 actions imposées par le PDF (`fetchTasks`, `addTask`,
+   `updateTask`, `moveTask`, `assignTask`, `deleteTask`) plus `setFilters`, `resetFilters`,
+   `openModal`, `closeModal` ; sélecteurs dérivés `selectFilteredTasks`,
+   `selectTasksByStatus`, `selectCountByStatus`, `selectTaskById`, `selectHasActiveFilters`.
+5. `page.tsx` affiche les trois colonnes, leur compteur, l'état de chargement, la bannière
+   d'erreur avec « Réessayer » et l'état vide. Les cartes et la toolbar restent à écrire.
 
 ## Fichiers touchés
 
-- `README.md` (créé), `backend/package.json`
-- Doc : `agents/commands.md`, `agents/roadmap.md` (R1 → R6), `agents/progress.md`,
-  `agents/last-work.md`
+- `frontend/**` (créé), `package-lock.json`
+- Doc : `agents/frontend.md`, `agents/roadmap.md`, `agents/progress.md`, `agents/last-work.md`
 
 ## Décisions prises
 
-- **`start:prod` ajouté** plutôt que corriger la doc : le script est plus court à retenir et
-  c'est ce que la documentation décrivait déjà.
-- **README rédigé maintenant, avec un état honnête** : la partie API est décrite et vérifiée,
-  l'interface est annoncée comme non commencée plutôt que documentée à l'avance sur du vide.
-- **Temps passé calculé sur l'historique Git** (≈ 2 h du premier commit aux tests) plutôt
-  qu'estimé au ressenti ; à actualiser après le frontend.
+- **Tailwind 3.4 avec `tailwind.config.ts` + `postcss.config.mjs`**, comme le décrivait
+  `frontend.md`, plutôt que Tailwind 4 (config CSS-first) : la doc fait foi et la v3 est
+  stable avec Next 15.
+- **`useShallow` de Zustand** pour `selectCountByStatus`, qui renvoie un objet neuf : sans
+  lui, `useSyncExternalStore` re-rendrait en boucle.
+- **Garde `useRef` sur le chargement initial** : en développement, React StrictMode monte
+  deux fois et déclencherait deux `GET /tasks`.
+- **Page volontairement minimale** : elle prouve que l'amorçage du store et les sélecteurs
+  fonctionnent, sans préempter le découpage en composants (F3 → F9).
+
+## Vérifications
+
+- `npm install` à la racine : workspaces liés, `next@15.5.29`, `zustand@5.1.0`,
+  `tailwindcss@3.4.19`.
+- `npx tsc --noEmit` dans `frontend/` : code 0.
+- `npm run build` dans `frontend/` : build de production réussi, route `/` statique prête.
+- Runtime réel : API démarrée (`/health` 200) et `next dev` sur le port 3000 ; `GET /` répond
+  **HTTP 200** et le HTML contient « Tasky », les trois colonnes, « Interface en construction »
+  et l'état vide. Les deux serveurs ont été arrêtés ensuite (ports libres).
+- **Non vérifié** : le rendu après le `fetch` client (compteurs réels) n'a pas été observé
+  dans un navigateur — cela relèvera des tests de store, et non d'une capture.
 
 ## Points ouverts
 
-- Interface Next.js + Zustand : à développer (Partie 2 du PDF, tests front compris).
-- `README.md` à compléter (commandes et choix de l'interface, temps total) après le frontend.
+- Composants `components/**` (carte, colonne, toolbar, modale, confirmation) et tests front
+  (F3 → F9, F16) restent à écrire.
+- Le README doit être complété avec les commandes et le temps de l'interface.
 - Push vers `origin` toujours en attente d'authentification.
 - `GET /tasks` sans `assignee` imbriqué : toujours à confirmer par le donneur d'ordre.

@@ -1,8 +1,10 @@
 # Frontend — Next.js
 
-> Statut : `EN COURS`. **Toute modification de structure ou de composant met ce fichier à jour.**
+> Statut : `EN COURS` — scaffold, `lib/` et store **faits** ; composants (`components/**`)
+> et page complète à écrire. **Toute modification de structure ou de composant met ce
+> fichier à jour.**
 
-## Organisation — `PROPOSÉ`
+## Organisation — `DÉCIDÉ` (implémentée en partie)
 
 Page unique, App Router, composants clients pour tout ce qui est interactif.
 
@@ -50,6 +52,17 @@ Les types (`Task`, `User`, `TaskStatus`, `TaskPriority`, payloads) viennent du p
 **Raison** : découpage par responsabilité visible (`board`, `ui`, `toolbar`) plutôt que par
 type de fichier (`hooks/`, `utils/`) qui éparpillerait un projet de cette taille. `page.tsx`
 ne fait que composer ; toute la logique d'état est dans le store, testable sans DOM.
+
+**État réel (2026-12-01)** — existent déjà :
+
+- `app/` (`layout.tsx`, `page.tsx`, `globals.css`), `next.config.ts`, `postcss.config.mjs`,
+  `tailwind.config.ts`, `tsconfig.json`, `.env.example`.
+- `lib/api.ts`, `lib/cn.ts`, `lib/constants.ts`, `lib/format.ts`, `lib/validate.ts`.
+- `store/taskStore.ts` (toutes les actions et sélecteurs de `state.md`).
+- `page.tsx` amorce le store (un `useEffect` + ref anti-double-appel) et affiche les trois
+  colonnes avec leur compteur, plus les états chargement / erreur / vide. Les cartes,
+  la toolbar et la modale restent à écrire, ainsi que `components/**` et `__tests__/**`.
+- Version installée : Next 15.5, React 19, Zustand 5, Tailwind 3.4.
 
 ## Composants — responsabilités
 

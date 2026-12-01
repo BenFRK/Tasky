@@ -4,8 +4,9 @@ API REST **NestJS + Prisma + SQLite** et interface **Next.js + Zustand** pour un
 colonnes (À faire, En cours, Terminé).
 
 > **État du projet.** L'API est terminée et testée (CRUD, utilisateurs, filtres, validation,
-> 10 tests). L'interface Next.js est la prochaine étape : le workspace `frontend/` n'existe pas
-> encore, et les commandes de l'interface seront documentées à ce moment-là. Ce README est mis
+> 10 tests). L'interface est **amorcée** : workspace Next.js + Tailwind, client HTTP, store
+> Zustand complet et page affichant les trois colonnes avec leurs compteurs. Les cartes, la
+> toolbar (recherche/filtres), la modale et les tests front restent à écrire. Ce README est mis
 > à jour au fil de l'avancement.
 
 **Stack imposée respectée :** Next.js (App Router), React, TypeScript, Zustand · NestJS,
@@ -15,11 +16,15 @@ TypeScript · base relationnelle via Prisma (SQLite ici, PostgreSQL en changeant
 
 ```
 .
-├── backend/      API NestJS (modules tasks, users, prisma, health)
-├── shared/       types partagés front/back (types uniquement, sans build)
-├── agents/       documentation de travail destinée aux agents IA
-├── AGENTS.md     protocole imposé aux agents qui interviennent sur le dépôt
-└── package.json  monorepo npm workspaces
+├── backend/        API NestJS (modules tasks, users, prisma, health)
+├── frontend/       Next.js App Router
+│   ├── app/        layout, page unique, styles Tailwind
+│   ├── lib/        api (seul point HTTP), validate, format, constants, cn
+│   └── store/      taskStore.ts (Zustand : état + actions + sélecteurs)
+├── shared/         types partagés front/back (types uniquement, sans build)
+├── agents/         documentation de travail destinée aux agents IA
+├── AGENTS.md       protocole imposé aux agents qui interviennent sur le dépôt
+└── package.json    monorepo npm workspaces
 ```
 
 ## Prérequis
@@ -41,23 +46,26 @@ doublons.
 
 ## Variables d'environnement
 
-`backend/.env` (modèle versionné : `backend/.env.example`).
+`backend/.env` (modèle versionné : `backend/.env.example`) et, si besoin, `frontend/.env`
+(modèle : `frontend/.env.example`).
 
-| Variable | Exemple | Rôle |
-| --- | --- | --- |
-| `DATABASE_URL` | `file:./dev.db` | base SQLite ; chemin relatif au dossier `prisma/` |
-| `PORT` | `3001` | port d'écoute de l'API |
-| `CORS_ORIGIN` | `http://localhost:3000` | origines autorisées, séparées par des virgules |
+| Fichier | Variable | Exemple | Rôle |
+| --- | --- | --- | --- |
+| `backend/.env` | `DATABASE_URL` | `file:./dev.db` | base SQLite ; chemin relatif au dossier `prisma/` |
+| `backend/.env` | `PORT` | `3001` | port d'écoute de l'API |
+| `backend/.env` | `CORS_ORIGIN` | `http://localhost:3000` | origines autorisées, séparées par des virgules |
+| `frontend/.env` | `NEXT_PUBLIC_API_URL` | `http://localhost:3001` | URL de l'API appelée par le navigateur |
 
 `.env` et `*.db` sont ignorés par Git : la base se recrée avec la migration et le seed.
 
 ## Lancer
 
 ```bash
-npm run dev:api          # API en watch sur http://localhost:3001
-npm run dev:web          # interface (workspace pas encore créé)
+npm run dev:api   # API en watch sur http://localhost:3001
+npm run dev:web   # interface sur http://localhost:3000
 ```
 
+Les deux terminaux sont nécessaires : l'interface appelle l'API sur le port 3001.
 Vérification rapide : `GET http://localhost:3001/health` → `{"status":"ok"}`.
 
 ## Tester
@@ -66,6 +74,9 @@ Vérification rapide : `GET http://localhost:3001/health` → `{"status":"ok"}`.
 npm test        --workspace backend   # 5 tests unitaires (Prisma mocké, sans base)
 npm run test:e2e --workspace backend   # 5 tests e2e (Jest + Supertest)
 ```
+
+Les tests de l'interface (store et composant) arrivent avec les composants du board :
+le store, la validation et les formats sont déjà écrits et prêts à être testés.
 
 Les tests e2e utilisent une base **dédiée** `backend/prisma/test.db`, recréée à chaque
 exécution puis supprimée : la base de développement n'est jamais touchée.
@@ -124,6 +135,16 @@ curl -X POST http://localhost:3001/tasks -H 'Content-Type: application/json' \
 - **Filtre `assigneeId=none`** : un filtre par identifiant ne peut pas exprimer « personne ».
 - **`PATCH` avec `null` = désassigner** : le service distingue `null` (désassigner) de `undefined`
   (champ absent), sinon les deux cas seraient confondus.
+- **Store Zustand comme unique source de vérité** : tâches, utilisateurs, filtres et état de
+  la modale y vivent ; les listes filtrées sont recalculées par des sélecteurs
+  (`selectFilteredTasks`, `selectTasksByStatus`) au lieu d'être stockées en double. Le
+  changement de statut (`moveTask`) est optimiste avec retour arrière si l'API échoue.
+- **Un seul point HTTP** (`frontend/lib/api.ts`) : les composants ne font jamais de `fetch`,
+  le store passe par ce client qui traduit les erreurs Nest en phrases affichables.
+- **Types partagés importés en `import type`** des deux côtés, aucune copie : une évolution du
+  contrat casse la compilation plutôt que de produire un bug silencieux.
+- **Tailwind avec quelques tokens** (`status.*`, `priority.*`) : les couleurs portent un sens,
+  et chaque badge de priorité garde un libellé texte pour l'accessibilité.
 - **Tests** : 5 unitaires sur `TasksService` (Prisma mocké : `where` des filtres, valeurs par
   défaut, 404 sans écriture) et 5 e2e sur une base jetable, dont un parcours complet
   création → suppression. Aucun test ne touche `dev.db`.
@@ -138,9 +159,10 @@ de travail utilisés.
 
 ## Temps passé
 
-≈ **2 h** pour la partie API (documentation initiale, socle NestJS + Prisma, migration et seed,
-CRUD, `GET /users`, tests) — du premier commit jusqu'aux tests. Le temps de l'interface
-s'ajoutera à ce total, la valeur définitive sera mise à jour avant le rendu.
+≈ **2 h 30** : documentation initiale, socle NestJS + Prisma, migration et seed, CRUD,
+`GET /users`, tests, audit de conformité, puis scaffold de l'interface et store Zustand. Le
+temps des composants et des tests front s'ajoutera, la valeur définitive sera mise à jour avant
+le rendu.
 
 ## Ce que je ferais avec plus de temps
 

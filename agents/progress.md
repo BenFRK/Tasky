@@ -19,7 +19,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
 | Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
-| Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
+| Frontend Next.js + Zustand (F1 → F16) | `EN COURS` — scaffold, `lib/` et store faits ; composants du board à écrire |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
 
@@ -64,15 +64,18 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   PAT fourni, clé SSH générée puis autorisée sur GitHub, ou push exécuté depuis la machine
   du donneur d'ordre.
 
+## Acquis
+
+- Frontend amorcé : workspace `frontend/` (Next 15 App Router, Tailwind 3.4, React 19,
+  Zustand 5), `lib/api.ts` comme seul point HTTP, store complet (6 actions imposées +
+  filtres/modale) et sélecteurs dérivés sans copie. `page.tsx` charge une fois et affiche
+  les trois colonnes avec compteurs, chargement, erreur et état vide.
+
 ## Prochaine étape proposée
 
-Le workspace `frontend/` n'existe pas encore : `npm run dev:web` échoue, et le README ne
-peut pas documenter l'interface tant qu'elle n'est pas écrite. C'est donc le prochain
-chantier.
-
-Passer au frontend : scaffold Next.js + Tailwind, store Zustand et affichage des trois
-colonnes (F1 → F4), qui débloque les tests front exigés par le PDF. Non entamé : attend
-l'accord du donneur d'ordre.
+Écrire les composants du board : `TaskCard` (titre, badge, extrait, initiales, ← / →),
+`Column` avec ses cartes, la toolbar (recherche + filtres) puis la modale création/édition
+et la confirmation de suppression (F3 → F9). Non entamé : attend l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 
