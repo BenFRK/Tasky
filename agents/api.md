@@ -31,6 +31,7 @@ partir de `assigneeId`. Cela évite de sérialiser deux fois la même personne d
 ### Santé
 
 `GET /health` → `200 { status: 'ok' }` — utile pour vérifier le démarrage en développement.
+`FAIT` : implémenté dans `src/health/health.controller.ts`, vérifié au démarrage de l'API.
 
 ## Query params de `GET /tasks`
 

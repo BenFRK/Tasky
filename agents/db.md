@@ -1,9 +1,10 @@
 # Base de données
 
-> Statut : `EN COURS` — schéma cible décrit ici, à implémenter dans `backend/prisma/schema.prisma`.
+> Statut : `FAIT` — implémenté dans `backend/prisma/schema.prisma`, migration
+> `20261201155711_init` appliquée, seed rejouable.
 > **Toute modification du schéma doit mettre ce fichier à jour dans le même commit.**
 
-## Choix — `PROPOSÉ`
+## Choix — `DÉCIDÉ`
 
 - SGBD : **SQLite** (fichier `dev.db`) via Prisma. Voir `architecture.md`.
 - Deux tables : `Task` et `User`.
@@ -49,6 +50,11 @@ Ces deux enums sont **mirrorés** dans `shared/index.ts` sous forme d'unions Typ
 (`TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE'`) : c'est le contrat commun API ↔ interface.
 Ajouter ou renommer une valeur Prisma impose de modifier `shared/index.ts` **et** `db.md`.
 
+**Enum sur SQLite — vérifié** : la limite historique de Prisma (pas d'enum sur SQLite) ne
+s'applique plus à partir de la 6.x. `prisma validate` et la migration passent avec les enums
+déclarés ; en base ils sont stockés en `TEXT`, la contrainte étant portée par le client
+Prisma. Aucun contournement en `String` n'est donc nécessaire.
+
 ## Index
 
 - `@@index([status])` — filtre principal.
@@ -56,10 +62,13 @@ Ajouter ou renommer une valeur Prisma impose de modifier `shared/index.ts` **et*
 - La recherche par titre utilise `contains` sur SQLite. **Piège** : SQLite est insensible à la
   casse en ASCII uniquement ; on documente la limite plutôt que d'ajouter une extension.
 
-## Seed — `PROPOSÉ`
+## Seed — `FAIT`
 
-`backend/prisma/seed.ts`, exécuté par `npx prisma db seed`. Idempotent (`upsert` sur `email`)
-pour pouvoir être relancé sans dupliquer les données.
+`backend/prisma/seed.ts`, exécuté par `npx prisma db seed` (configuré via la clé `prisma` du
+`package.json` du backend). Idempotent : `upsert` sur `email` pour les utilisateurs, et
+**identifiants fixes** (`user-alice`, `task-1`, …) pour les tâches, ce qui permet de relancer
+`db seed` autant de fois que nécessaire — vérifié : deux exécutions laissent 4 utilisateurs et
+8 tâches.
 
 Utilisateurs de départ (4 à 5, avec des noms variés et des initiales distinctes) :
 
@@ -78,12 +87,17 @@ d'œil les compteurs, les badges et les filtres.
 
 ```bash
 cd backend
-npx prisma migrate dev --name init
+cp .env.example .env        # DATABASE_URL, PORT, CORS_ORIGIN
+npx prisma migrate dev --name init   # création + application de la migration
 npx prisma db seed
 ```
+
+Migration appliquée : `prisma/migrations/20261201155711_init`. La base générée est
+`prisma/dev.db`, ignorée par Git (`*.db`).
 
 ## Journal des modifications
 
 | Date | Changement |
 | --- | --- |
 | — | Création de la documentation, schéma cible défini |
+| 2026-12-01 | Schéma implémenté : migration `init` appliquée, 4 utilisateurs et 8 tâches seedés, enums confirmés sur SQLite |

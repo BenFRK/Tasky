@@ -32,6 +32,8 @@ Scripts de confort à la racine, disponibles dès que les deux applications exis
 
 ```bash
 cd backend
+cp .env.example .env  # DATABASE_URL, PORT, CORS_ORIGIN
+
 # base de données
 npx prisma migrate dev --name init
 npx prisma db seed
@@ -39,10 +41,21 @@ npx prisma db seed
 # développement (port 3001)
 npm run start:dev
 
+# vérification de production
+npm run build && node dist/main.js
+
 # tests
 npm run test          # unitaires
 npm run test:e2e      # e2e (Jest + Supertest)
 ```
+
+**Piège** — la clé `prisma.seed` du `package.json` backend est dépréciée depuis Prisma 6.x
+(avertissement à chaque commande) ; elle fonctionne jusqu'à Prisma 7. Le jour où l'on monte de
+version, la remplacer par un `prisma.config.ts`.
+
+**Piège** — `tsconfig.json` du backend restreint `include` à `src/**/*.ts` : sans cela,
+`prisma/seed.ts` entre dans le build et la sortie devient `dist/src/main.js` au lieu de
+`dist/main.js`, cassant `npm run start:prod` (`node dist/main`).
 
 ## Frontend (`frontend/`)
 

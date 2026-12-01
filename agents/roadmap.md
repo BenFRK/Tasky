@@ -7,16 +7,16 @@
 
 | # | Exigence | État |
 | --- | --- | --- |
-| A1 | Scaffolding NestJS + Prisma + SQLite | `À FAIRE` |
-| A2 | Modèles `Task` et `User` + migration + seed | `À FAIRE` |
+| A1 | Scaffolding NestJS + Prisma + SQLite | `FAIT` |
+| A2 | Modèles `Task` et `User` + migration + seed | `FAIT` |
 | A3 | CRUD tâches (lister, créer, consulter, modifier, supprimer) | `À FAIRE` |
 | A4 | Changement de colonne (via `PATCH` statut) | `À FAIRE` |
 | A5 | Champ : titre, statut, priorité, description optionnelle, assigné optionnel | `À FAIRE` |
 | A6 | Table `users` liée aux tâches + `GET /users` | `À FAIRE` |
 | A7 | Filtre par statut, filtre par assigné, recherche par titre | `À FAIRE` |
-| A8 | `class-validator` + `ValidationPipe` global, erreurs 400 lisibles | `À FAIRE` |
+| A8 | `class-validator` + `ValidationPipe` global, erreurs 400 lisibles | `EN COURS` — pipe global en place, DTO à écrire |
 | A9 | Codes HTTP 201 / 204 / 400 / 404 corrects | `À FAIRE` |
-| A10 | CORS activé | `À FAIRE` |
+| A10 | CORS activé | `FAIT` — `enableCors` dans `main.ts`, origine pilotée par `CORS_ORIGIN` |
 | A11 | ≥ 3 tests unitaires métier | `À FAIRE` |
 | A12 | ≥ 1 test e2e (Jest + Supertest) | `À FAIRE` |
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Backend scaffoldé : NestJS 11 + Prisma 6.19, schéma `Task`/`User` migré, seed de 4 utilisateurs et 8 tâches, `GET /health` vérifié |
 | 2026-12-01 | Monorepo npm workspaces en place : `package.json` racine, package `@kanban/shared` (types purs) lié et vérifié en `--strict` |
 | 2026-12-01 | Décisions tranchées et justifiées : formulaire **manuel** (pas de `react-hook-form`) et premier chargement par **`useEffect` client** (B6 écarté) ; registre des décisions ajouté à `architecture.md` |
 | 2026-12-01 | Remote `origin` déclaré vers `github.com/BenFRK/Tasky` (dépôt public, vide) ; push en attente d'un moyen d'authentification |

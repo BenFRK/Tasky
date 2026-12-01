@@ -18,7 +18,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Dépôt Git local + `.gitignore` | `FAIT` |
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
-| Backend NestJS + Prisma (A1 → A12) | `À FAIRE` |
+| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — socle et base prêts (A1, A2, A10), CRUD à écrire |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
@@ -41,6 +41,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 - Les 16 décisions et leurs raisons sont regroupées dans le registre de `architecture.md`.
 - Monorepo installable : `package.json` racine à trois workspaces, `shared/` lié sous
   `node_modules/@kanban/shared`, ses types compilent en `--strict` depuis un consommateur.
+- Backend qui démarre : NestJS 11, `PrismaModule` global, `ValidationPipe` global, CORS,
+  `GET /health` à 200. Base SQLite migrée (`init`) et seedée (4 utilisateurs, 8 tâches),
+  seed rejouable sans doublon.
 
 ## Bloqueurs
 
@@ -51,8 +54,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Prochaine étape proposée
 
-Scaffolder le backend NestJS + Prisma selon `agents/db.md` (modèles, migration, seed,
-`.env.example`). Non entamé : attend l'accord du donneur d'ordre.
+Écrire le CRUD `tasks` : module, contrôleur, service, DTO `CreateTaskDto` /
+`UpdateTaskDto` / `ListTasksQueryDto` (A3 → A9), puis `GET /users`. Non entamé : attend
+l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 

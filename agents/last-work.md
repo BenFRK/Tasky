@@ -5,52 +5,65 @@
 
 ## Tâche
 
-Créer le workspace npm racine et le package `shared/` avec ses types.
+Scaffolder le backend NestJS avec Prisma, la migration et le seed.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « Crée le workspace npm racine et le package shared/ avec ses types. »
+**Consigne d'origine :** « Scaffolde le backend NestJS avec Prisma, la migration et le seed. »
 
 ## Ce qui a été fait
 
-1. `package.json` racine : `private`, `engines.node >= 20`, `workspaces: ["backend",
-   "frontend", "shared"]`, et deux scripts de confort `dev:api` / `dev:web` qui délèguent aux
-   workspaces.
-2. `shared/package.json` : `name: "@kanban/shared"`, `private`, `types` + `exports`
-   pointant sur `index.ts` — **aucun build**.
-3. `shared/index.ts` : `TaskStatus`, `TaskPriority` (unions miroirs des enums Prisma), `User`,
-   `Task`, `CreateTaskInput`, `UpdateTaskInput` (`Partial<CreateTaskInput>`), `TaskFilters`.
-   Aucun code exécutable, uniquement des `type` / `interface`.
-4. `npm install` à la racine : lockfile créé, `node_modules/@kanban/shared` lié vers `shared/`.
+1. `backend/package.json` : NestJS 11, Prisma 6.19, `class-validator` /
+   `class-transformer`, `@nestjs/config` ; scripts `build`, `start:dev`, `start:prod`,
+   `prisma:migrate`, `db:seed`, `test`, `test:e2e`.
+2. Configuration : `tsconfig.json` (strict), `tsconfig` restreint à `src/**/*.ts`,
+   `nest-cli.json`, `.env.example` + `.env` (`DATABASE_URL`, `PORT`, `CORS_ORIGIN`).
+3. Code applicatif minimal : `main.ts` (CORS + `ValidationPipe` global
+   `whitelist`/`forbidNonWhitelisted`/`transform`, port 3001), `app.module.ts`,
+   `prisma/prisma.service.ts` (connexion/déconnexion), `prisma/prisma.module.ts` (`@Global`),
+   `health/health.controller.ts`.
+4. `prisma/schema.prisma` conforme à `db.md` : `User`, `Task`, enums `TaskStatus` /
+   `TaskPriority`, `onDelete: SetNull`, index sur `status` et `assigneeId`.
+5. Migration `20261201155711_init` appliquée (SQLite, `prisma/dev.db`).
+6. `prisma/seed.ts` : 4 utilisateurs, 8 tâches couvrant les 3 colonnes, les 3 priorités, une
+   tâche sans description et une sans assigné, Alice ayant 2 tâches « En cours », David
+   aucune. `upsert` + identifiants fixes → rejouable.
 
 ## Fichiers touchés
 
-- `package.json`, `package-lock.json`, `shared/package.json`, `shared/index.ts` (créés)
-- `agents/commands.md`, `agents/api.md`, `agents/architecture.md`, `agents/progress.md`,
-  `agents/roadmap.md`, `agents/last-work.md` (doc)
+- `backend/` : `package.json`, `tsconfig.json`, `nest-cli.json`, `.env.example`, `.env`
+  (ignoré), `src/**`, `prisma/schema.prisma`, `prisma/migrations/**`, `prisma/seed.ts`
+- `package-lock.json` (install des dépendances du workspace)
+- Doc : `agents/db.md`, `agents/commands.md`, `agents/api.md`, `agents/roadmap.md`,
+  `agents/progress.md`, `agents/last-work.md`
 
 ## Décisions prises
 
-Elles découlent des documents déjà validés ; aucune n'ouvre de nouveau choix :
-
-- Trois workspaces déclarés alors que `backend/` et `frontend/` n'existent pas encore : npm
-  l'accepte (vérifié), et cela évite de retoucher le fichier à chaque scaffold.
-- `assignee` **non imbriqué** dans `Task` : le front résout l'utilisateur via les `users` déjà
-  en store. Consigné en `PROPOSÉ` dans `api.md`, **à confirmer au moment d'écrire le service**.
-- Pas de `tsconfig.json` dans `shared/` : le package est consommé via le `tsconfig` de chaque
-  application, un fichier de plus n'apporterait rien.
+- **Enums conservés sur SQLite** : `prisma validate` et la migration passent avec Prisma 6.19,
+  la limite historique n'existe plus. Aucun passage en `String` n'a donc été nécessaire — la
+  doc précise que la contrainte est portée par le client Prisma (stockage `TEXT`).
+- **`PrismaModule` global** : évite de réimporter Prisma dans chaque module métier.
+- **Seed idempotent par identifiants fixes** pour les tâches (`task-1`…), `email` unique pour
+  les utilisateurs : c'est ce qui permet de rejouer `db seed` sans doublon.
+- **`tsconfig.include` limité à `src`** : sans cela la sortie du build devenait
+  `dist/src/main.js` et `npm run start:prod` était cassé — vérifié avant/après.
 
 ## Vérifications
 
-- `npm install` : code 0, `node_modules/@kanban/shared -> ../../shared`.
-- `tsc --noEmit --strict` sur un fichier temporaire qui importe `@kanban/shared` : code 0, donc
-  la résolution du package et des types fonctionne sans configuration de transpilation.
-- Test négatif : `status: 'ARCHIVED'` dans un `CreateTaskInput` → `error TS2322`, le contrôle
-  attrape bien les divergences d'enum.
-- Fichier temporaire supprimé, `git status` propre côté code.
+- `npx prisma validate` : schéma valide (code 0).
+- `npx prisma migrate dev --name init` : migration créée puis appliquée ; `dev.db` généré.
+- `npx prisma db seed` : « Seed terminé : 4 utilisateurs, 8 tâches. », **relancé une seconde
+  fois avec le même résultat** (idempotence).
+- `npm run build` : code 0, `dist/main.js` présent.
+- Démarrage réel `node dist/main.js` puis `curl /health` : `{"status":"ok"}`, HTTP 200 ; log
+  Nest confirmant le mapping de `/health`.
+- Lecture des données via Prisma Client : 8 tâches, statuts/priorités corrects, une tâche
+  `assigneeId = null`, deux tâches sans description.
+- Processus de test arrêté après vérification (port 3001 libre).
 
 ## Points ouverts
 
-- Forme exacte de la réponse de `GET /tasks` (avec ou sans `assignee`) à confirmer avec le
-  donneur d'ordre lors du service.
+- `GET /tasks` avec ou sans `assignee` imbriqué : toujours à confirmer avant le service.
+- Avertissement Prisma : la clé `prisma.seed` du `package.json` est dépréciée pour Prisma 7 ;
+  documenté dans `commands.md`, à migrer vers `prisma.config.ts` le jour venu.
 - Push vers `origin` toujours en attente d'authentification.
-- Prochaine étape proposée, non entamée : scaffold backend NestJS + Prisma (A1, A2).
+- Prochaine étape proposée, non entamée : CRUD `tasks` complet (A3 → A9) puis `GET /users`.
