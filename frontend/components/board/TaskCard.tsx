@@ -69,17 +69,22 @@ export function TaskCard({ task }: Props) {
         <p className="mt-1 line-clamp-2 text-xs text-slate-600">{description}</p>
       ) : null}
 
-      <div className="mt-3 flex items-center justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
         {assigneeName ? (
-          <span className="flex items-center gap-1.5 text-xs text-slate-600">
+          <span
+            className="flex min-w-0 flex-1 basis-0 items-center gap-1.5 text-xs text-slate-600"
+            title={assigneeName}
+          >
             <Avatar name={assigneeName} />
-            <span className="truncate">{assigneeName}</span>
+            <span className="min-w-0 truncate">{assigneeName}</span>
           </span>
         ) : (
-          <span className="text-xs italic text-slate-400">Non assigné</span>
+          <span className="min-w-0 flex-1 basis-0 text-xs italic text-slate-400">
+            Non assigné
+          </span>
         )}
 
-        <div className="flex items-center gap-0.5">
+        <div className="ml-auto flex shrink-0 items-center gap-0.5">
           <Button
             variant="ghost"
             className="h-7 w-7 px-0 text-base"

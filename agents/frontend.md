@@ -93,6 +93,10 @@ lisent et écrivent via le store.
 - Extrait de description tronqué (2 lignes, `line-clamp`), rien si pas de description.
 - Assigné : `Avatar` avec initiales (2 lettres), ou « Non assigné » discret.
 - Actions visibles à l'horizon / au survol : ← / →, modifier, supprimer.
+- **Pied de carte insécable** : le nom de l'assigné est dans un bloc `min-w-0 flex-1` avec un
+  texte `truncate` (`title` pour le nom complet), la rangée d'actions est `shrink-0 ml-auto`, et
+  la rangée est `flex-wrap`. Un nom long se tronque donc au lieu de pousser les boutons hors
+  du cadre ; si la carte devient trop étroite, les actions passent à la ligne suivante.
 
 ## États transverses
 

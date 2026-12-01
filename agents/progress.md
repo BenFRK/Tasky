@@ -83,12 +83,17 @@ Aucun. Le push, longtemps bloqué faute d'identifiant GitHub, est passé en **SS
   `/docs` (interface) et `/docs-json` (schéma). 7 routes, 3 tags, enums réutilisables,
   codes 201/204/400/404 documentés. Vérifié au runtime : les deux URL répondent 200 et le
   schéma contient bien les routes et les champs de `PATCH`.
+- **Retouche du pied de carte** : le nom de l'assigné était sans contrainte de
+  rétrécissement et poussait les boutons hors du cadre. Il est désormais tronqué (`min-w-0`
+  + `truncate`), la rangée d'actions est `shrink-0 ml-auto` et la rangée passe à la ligne en
+  dernier recours. Validé dans le navigateur par le donneur d'ordre ; 8 tests front verts.
 
 ## Prochaine étape proposée
 
-Le dépôt est rendu et le bonus B4 (Swagger) est en place. Reste, par ordre valeur/risque :
-persistance des filtres (B2), glisser-déposer (B1), `docker-compose` (B3). Rien n'est entamé
-sans accord.
+Le dépôt est rendu, le bonus B4 (Swagger) est en place et l'interface est validée dans le
+navigateur. Les autres bonus (B1 glisser-déposer, B2 filtres persistés, B3 `docker-compose`,
+B5 pagination) sont **volontairement écartés** : le donneur d'ordre a demandé de s'arrêter là.
+Rien n'est entamé sans accord.
 
 ## Décisions ouvertes
 

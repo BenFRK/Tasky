@@ -5,76 +5,56 @@
 
 ## Tâche
 
-Bonus **B4** — documenter l'API avec Swagger (`@nestjs/swagger`).
+Retouche d'interface — le pied de `TaskCard` débordait à droite quand la tâche était assignée.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « on va maintenant graté les bonus par lequel tu veux commencé? »
-puis « go » après présentation du plan (route `/docs`, docs toujours actives).
+**Consigne d'origine :** « lorsqu'une tache est assigné à quelqu'un sont nom apparrait ce qui
+pousse le flèche et les bouttons supprimé et modifié vers la droite ce qui fait dépasser les
+button vers la droite du cadre. regle ça ça fait trop brouillon ». Les bonus sont arrêtés là
+(B4 étant le seul traité), à la demande du donneur d'ordre.
+
+## Diagnostic
+
+Dans la rangée du bas de la carte (`flex items-center justify-between gap-2`), le bloc
+« assigné » n'avait aucune contrainte de rétrécissement : sa largeur naturelle s'imposait dès
+qu'un nom long apparaissait. La rangée d'actions, non `shrink-0`, était poussée vers la droite
+et sortait du cadre de la carte (~300 px de large en desktop pour ~200 px d'actions).
 
 ## Ce qui a été fait
 
-1. **Dépendance** : `@nestjs/swagger@^11`. La version 12 exige Nest 12 (`ERESOLVE`), donc la
-   majeure 11 est épinglée, exactement comme `@nestjs/mapped-types` avant elle. Vérifié
-   CommonJS (`type` absent du `package.json`), donc compatible ts-jest.
-2. **`src/swagger.ts`** : `DocumentBuilder` (titre, description, version 1.0, trois tags),
-   `createDocument` avec `operationIdFactory` (noms d'opération stables : `findAll`, `create`…),
-   montage sur `/docs` avec JSON sur `/docs-json`. Appelé par `main.ts` avant `listen`, qui
-   journalise aussi l'URL.
-3. **`src/openapi/schemas.ts`** : `TaskResponse`, `UserResponse`, `HealthResponse` — classes
-   de documentation seule, qui `implements` les types de `@kanban/shared` ; dates en `string`
-   ISO comme dans la vraie réponse.
-4. **DTO** : `@ApiProperty` / `@ApiPropertyOptional` sur `CreateTaskDto` et
-   `ListTasksQueryDto` (exemples, bornes, enums, `assigneeId: 'none'`). `UpdateTaskDto` utilise
-   désormais le `PartialType` de `@nestjs/swagger` : sans lui, les champs du `PATCH`
-   n'apparaîtraient pas dans Swagger. La dépendance directe `@nestjs/mapped-types` a été
-   retirée (Swagger embarque la 2.1.1).
-5. **Contrôleurs** : `@ApiTags`, `@ApiOperation`, `@ApiParam`, et un `@ApiResponse` par code
-   réellement renvoyé (201, 204, 400, 404).
-6. **Docs** : section Swagger dans `api.md`, décision n°20 (+ précision sur la n°18) dans
-   `architecture.md`, commandes `curl /docs-json`, `B4` → `FAIT` dans `roadmap.md`, une ligne
-   dans le README.
+1. **Conteneur** : `flex flex-wrap items-center gap-x-2 gap-y-1` (remplace `justify-between`).
+2. **Bloc assigné** : `min-w-0 flex-1 basis-0`, nom en `min-w-0 truncate` + `title` pour le nom
+   complet au survol. « Non assigné » reçoit les mêmes contraintes.
+3. **Rangée d'actions** : `ml-auto flex shrink-0 items-center gap-0.5` — flèches, « Modifier » et
+   « Supprimer » conservent leur taille et restent alignés à droite, dans le cadre.
+4. **Doc** : règle de mise en page du pied de carte ajoutée à `frontend.md`, lignes dans
+   `progress.md`.
 
 ## Fichiers touchés
 
-- `backend/src/swagger.ts` (nouveau), `backend/src/openapi/schemas.ts` (nouveau)
-- `backend/src/main.ts`, `backend/src/tasks/tasks.controller.ts`,
-  `backend/src/users/users.controller.ts`, `backend/src/health/health.controller.ts`
-- `backend/src/tasks/dto/create-task.dto.ts`, `list-tasks-query.dto.ts`, `update-task.dto.ts`
-- `backend/package.json`, `package-lock.json`
-- `README.md`, `agents/api.md`, `agents/architecture.md`, `agents/commands.md`,
-  `agents/roadmap.md`, `agents/progress.md`, `agents/last-work.md`
+- `frontend/components/board/TaskCard.tsx`
+- `agents/frontend.md`, `agents/progress.md`, `agents/last-work.md`
 
 ## Décisions prises
 
-- **Majeure 11 épinglée** : la 12 n'est pas installable avec Nest 11. Même classe de piège
-  que `@nestjs/mapped-types`, désormais documentée dans la décision n°18.
-- **`PartialType` pris dans `@nestjs/swagger`** : une seule dépendance, validation inchangée,
-  et les champs du `PATCH` restent documentés. Les 5 tests e2e de validation le confirment.
-- **Schémas de réponse dans un fichier dédié** plutôt qu'en JSON inline dans les décorateurs :
-  un seul endroit à corriger, et `implements` le type partagé interdit d'oublier un champ.
-- **`/docs` et non `/api`**, **toujours actif** : pas de préfixe global (les URL des tests et du
-  front restent identiques), et l'API n'expose rien de sensible.
+- **Troncature du nom plutôt qu'une deuxième ligne systématique** : garde la carte compacte et
+  l'ordre des contrôles identique sur toutes les cartes ; `flex-wrap` ne sert que de filet de
+  sécurité sur les très petites largeurs.
+- **Aucun changement de comportement ni d'API** : uniquement des classes utilitaires.
 
 ## Vérifications
 
-- `npx tsc --noEmit` dans `backend/` : code 0.
-- `npm run build` : OK, `dist/swagger.js` et `dist/openapi/schemas.js` produits.
-- Runtime (`node dist/main.js`) : `/health`, `/docs`, `/docs-json` → **200** ; journal
-  affichant « Documentation sur http://localhost:3001/docs ».
-- Contenu du schéma inspecté : 7 routes (`GET /health`, `GET|POST /tasks`,
-  `GET|PATCH|DELETE /tasks/{id}`, `GET /users`), 3 tags, 7 composants (`TaskStatus`,
-  `TaskPriority`, `TaskResponse`, `CreateTaskDto`, `UpdateTaskDto`, `UserResponse`,
-  `HealthResponse`), codes corrects par route, `PATCH` exposant les 5 champs, enums `TODO|IN_PROGRESS|DONE` et `LOW|MEDIUM|HIGH`.
-- Tests backend : **5/5 unitaires** verts ; **5/5 e2e** verts sur 4 exécutions consécutives.
-- **Incident non reproduit** : le tout premier `test:e2e` après l'ajout a rendu 5/5 échecs
-  (échec du `beforeAll`, dont la sortie est avalée par `stdio: 'ignore'` dans
-  `execSync('prisma db push --force-reset')`). Repassé vert 4 fois, dont la séquence exacte
-  unitaires + e2e. Cause non identifiée ; à surveiller, et à instrumenter si cela réapparaît.
+- `npx tsc --noEmit` dans `frontend/` : code 0.
+- `npx jest` dans `frontend/` : **8/8** tests verts (`taskStore`, `TaskCard`).
+- Rendu vérifié dans le navigateur par le donneur d'ordre, carte assignée à un nom long :
+  validé (« c'est bon je valide »).
 
 ## Points ouverts
 
-- Bonus restants : B2 (filtres persistés), B1 (glisser-déposer), B3 (docker-compose).
-- L'échec e2e isolé ci-dessus n'est pas expliqué ; le `stdio: 'ignore'` du `beforeAll` prive de
-  diagnostic en cas de récidive.
-- `npm audit --omit=dev` signale des vulnérabilités **préexistantes** (Prisma, postcss), sans
-  lien avec Swagger, non corrigées car hors périmètre.
+- Bonus volontairement arrêtés : B2 (filtres persistés), B1 (glisser-déposer), B3
+  (`docker-compose.yml`), B5 (pagination) — non traités, hors périmètre.
+- L'échec e2e isolé signalé lors de B4 n'a pas été reproduit ; `stdio: 'ignore'` dans le
+  `beforeAll` de `backend/test/tasks.e2e-spec.ts` prive toujours de diagnostic en cas de
+  récidive.
+- `npm audit --omit=dev` signale des vulnérabilités **préexistantes** (Prisma, postcss), non
+  corrigées car hors périmètre.
