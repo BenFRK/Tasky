@@ -46,6 +46,9 @@ appliquant la règle n°10. »
 - `git log --stat` après commit : commit présent sur `main`, contenu conforme.
 - `git rev-parse --is-inside-work-tree` avant : le dossier n'était pas un dépôt, il l'est
   maintenant au premier essai.
+- `.env.example` testé avec un fichier temporaire : il apparaît en `??`, donc il est bien
+  versionnable. Attention, `git check-ignore` seul renvoie 0 même pour une négation
+  (`!.env.example`), ce qui donne une fausse alerte : se fier à `git status`, pas à lui.
 
 ## Points ouverts
 
