@@ -1,6 +1,7 @@
 # Stratégie de tests
 
-> Statut : `EN COURS`. **Tout test ajouté ou supprimé met ce fichier à jour.**
+> Statut : `EN COURS` — backend fait (5 unitaires + 5 e2e, tous verts) ; front à écrire.
+> **Tout test ajouté ou supprimé met ce fichier à jour.**
 
 ## Exigences du PDF — non négociables
 
@@ -21,8 +22,11 @@ qui peut casser (filtres, optimisme, validation).
 | 2 | `findAll` construit le bon `where` : filtre statut + assigné + recherche `contains` combinés |
 | 3 | `update` lève `NotFoundException` quand la tâche n'existe pas |
 | 4 | `remove` lève `NotFoundException` et ne supprime rien quand la tâche n'existe pas |
+| 5 | `findAll` traduit `assigneeId=none` en `assigneeId: null` |
 
-Prisma est mocké (client injecté) : les tests unitaires ne touchent pas la base.
+`FAIT` — `backend/src/tasks/tasks.service.spec.ts`, 5 tests verts via `npm test`.
+Prisma est mocké (client injecté) : les tests unitaires ne touchent pas la base. Le mock de
+`create` ignore les champs `undefined` pour imiter les valeurs par défaut du schéma.
 
 ## Backend — test e2e (`test/tasks.e2e-spec.ts`)
 
@@ -33,6 +37,16 @@ Base SQLite de test dédiée, remise à zéro avant la suite. Parcours :
 3. `POST /tasks` titre vide → `400` avec message lisible.
 4. `PATCH /tasks/:id` inexistant → `404`.
 5. `DELETE /tasks/:id` → `204`, puis `GET` → `404`.
+
+`FAIT` — 5 tests verts via `npm run test:e2e`. Mise en œuvre :
+
+- `DATABASE_URL` pointé sur `prisma/test.db` **avant** l'initialisation de l'application ;
+  `npx prisma db push --force-reset --skip-generate` recrée le schéma à vide dans
+  `beforeAll`, et le fichier est supprimé dans `afterAll`.
+- `ValidationPipe` global réappliqué dans le test **comme dans `main.ts`** : sans cela la
+  configuration testée ne serait pas celle de l'application.
+- `isolation` non utilisée : les tests partagent le module et s'enchaînent dans l'ordre du
+  parcours (la création du test 5 est locale au test).
 
 ## Frontend
 

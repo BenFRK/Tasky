@@ -18,7 +18,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Dépôt Git local + `.gitignore` | `FAIT` |
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
-| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — A1–A10 faits ; restent les tests (A11 unicaires, A12 e2e) |
+| Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
@@ -49,7 +49,8 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   désassigner avec `assigneeId: null`.
 - API complète côté routes : `GET /users` en lecture seule (4 utilisateurs, tri
   alphabétique), aucune écriture exposée.
-- Il ne reste côté backend que les tests (A11, A12).
+- Backend couvert : 5 tests unitaires sur `TasksService` (service mocké, sans base) et
+  5 tests e2e sur une base `prisma/test.db` recréée à chaque exécution. Tous verts.
 
 ## Bloqueurs
 
@@ -60,8 +61,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Prochaine étape proposée
 
-Écrire les tests backend (A11 : 4 cas unitaires sur `TasksService` ; A12 : un e2e
-Jest + Supertest). Non entamé : attend l'accord du donneur d'ordre.
+Passer au frontend : scaffold Next.js + Tailwind, store Zustand et affichage des trois
+colonnes (F1 → F4), qui débloque les tests front exigés par le PDF. Non entamé : attend
+l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 

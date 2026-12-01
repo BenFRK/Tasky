@@ -17,8 +17,8 @@
 | A8 | `class-validator` + `ValidationPipe` global, erreurs 400 lisibles | `FAIT` |
 | A9 | Codes HTTP 201 / 204 / 400 / 404 corrects | `FAIT` |
 | A10 | CORS activé | `FAIT` — `enableCors` dans `main.ts`, origine pilotée par `CORS_ORIGIN` |
-| A11 | ≥ 3 tests unitaires métier | `À FAIRE` |
-| A12 | ≥ 1 test e2e (Jest + Supertest) | `À FAIRE` |
+| A11 | ≥ 3 tests unitaires métier | `FAIT` — 5 tests `TasksService`, verts |
+| A12 | ≥ 1 test e2e (Jest + Supertest) | `FAIT` — 5 tests sur base dédiée, verts |
 
 ## Obligatoire — Interface (Next.js + Zustand)
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Tests backend : 5 unitaires (service mocké) + 5 e2e (base `test.db` jetable), tous verts ; A11 et A12 clos |
 | 2026-12-01 | `GET /users` en lecture seule (tri alphabétique), vérifié au curl ; A6 clos |
 | 2026-12-01 | CRUD `tasks` complet : DTO validés (types partagés), filtres `status` / `assigneeId` (dont `none`) / `search`, codes HTTP vérifiés au curl |
 | 2026-12-01 | Backend scaffoldé : NestJS 11 + Prisma 6.19, schéma `Task`/`User` migré, seed de 4 utilisateurs et 8 tâches, `GET /health` vérifié |

@@ -168,6 +168,9 @@ détaillent celles qui le méritent.
 | 14 | **Premier chargement par `useEffect` client**, Server Component (B6) écarté | Le store doit rester l'unique source de vérité ; le Server Component dupliquerait les tâches (F12). |
 | 15 | **Documentation IA dans `agents/`**, `AGENTS.md` comme protocole | La doc doit survivre à l'agent qui l'a écrite : un point d'entrée court et des fichiers par domaine sont plus fiables qu'un seul gros fichier. |
 | 16 | **Commits en français**, `type(scope): message`, aucune attribution IA | Rendu francophone et historique lisible ; l'usage d'IA est déclaré une seule fois dans le README (R6). |
+| 17 | `GET /tasks` trié par **`createdAt` décroissant** | Aucune exigence du PDF : une tâche créée doit apparaître en tête de sa colonne, sinon elle est invisible si la colonne déborde. |
+| 18 | `@nestjs/mapped-types` **épinglé en 2.1.x**, pas en 12 | La 12 est ESM-only : Jest/ts-jest en CommonJS ne peut pas la charger. La 2.1.1 est CJS et déclare Nest 11 compatible. |
+| 19 | Tests e2e sur une base **dédiée** `prisma/test.db`, recréée par `db push --force-reset` | Le parcours e2e écrit et supprime : il ne doit jamais modifier `dev.db`, et chaque exécution part d'un état vide déterministe. |
 
 ## Décisions ouvertes
 
