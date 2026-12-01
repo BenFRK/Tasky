@@ -5,70 +5,55 @@
 
 ## Tâche
 
-Écrire les composants du board (cartes, colonnes, toolbar, modale, confirmation) et les tests
-front exigés par le PDF.
+Clore le socle obligatoire : constater la validation du parcours dans le navigateur, finaliser
+le README de rendu et marquer les lignes restantes du `roadmap.md`.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « go » après présentation du plan F3 → F9 puis F16.
+**Consigne d'origine :** « tout marche basé sur test-technique-candidat.pdf c'est quoi la
+prochaine étapes » puis « on va d'abord clore le socle ».
 
 ## Ce qui a été fait
 
-1. `components/ui/` : `Button` (4 variantes), `Badge` (priorité, libellé + couleur),
-   `Avatar` (initiales), `Spinner`, `EmptyState`, `ErrorBanner` (avec « Réessayer »).
-2. `components/board/` :
-   - `TaskCard` : titre, badge, extrait `line-clamp-2`, initiales ou « Non assigné »,
-     `←` / `→` désactivés aux extrémités, Modifier, Supprimer ; carte grisée pendant
-     l'aller-retour (`pendingTaskIds`).
-   - `Column` : compteur, cartes filtrées, `Spinner`, distinction « colonne vide » /
-     « aucun résultat de filtre » avec bouton « Réinitialiser ».
-   - `Board` : grille `grid-cols-1 md:grid-cols-3`.
-   - `TaskModal` : une modale pour créer et modifier, `key` pour réinitialiser les champs,
-     fermeture par `Échap` ou clic sur le fond, plein écran sous 640 px.
-   - `TaskForm` : champs locaux, validation `lib/validate.ts`, sélecteur d'assigné, erreur
-     de soumission affichée dans la modale.
-   - `ConfirmDelete` : confirmation explicite avant suppression.
-3. `components/toolbar/Toolbar` : recherche, filtre par assigné (`Toutes`, `Non assignées`,
-   utilisateurs), réinitialisation, bouton « Nouvelle tâche ».
-4. `page.tsx` compose `Toolbar`, `ErrorBanner`, `Board`, `TaskModal` et garde l'amorçage
-   unique du store.
-5. Store : `addTask` et `updateTask` **relancent** l'erreur (le formulaire reste ouvert) après
-   avoir posé `error` ; `moveTask` et `deleteTask` la conservent en interne.
-6. Tests front : `jest.config.mjs` (`next/jest`, jsdom, alias `@/*`), `jest.setup.ts`,
-   `__tests__/taskStore.test.ts` (5 tests) et `__tests__/TaskCard.test.tsx` (3 tests).
+1. Lecture du PDF pour recouper le périmètre : le socle obligatoire est intégralement couvert,
+   aucun manque fonctionnel n'a été trouvé.
+2. `README.md` :
+   - bloc « État du projet » réécrit : projet terminé, 10 tests API + 8 tests front, parcours
+     vérifié dans le navigateur y compris en mobile, bonus non traités ;
+   - « Temps passé » : ≈ **3 h 30**, réparti dans un tableau par étape (cadrage et doc, socle
+     et API, tests et audit, interface, finitions et vérification) ;
+   - « Ce que je ferais avec plus de temps » : la liste citait la fin de l'interface, désormais
+     faite ; remplacée par des suites réelles (dnd-kit en gardant les flèches, Swagger, filtres
+     dans l'URL, `docker-compose`, pagination, CI + prettier, Playwright).
+3. `agents/roadmap.md` : F15, R1, R5, R7 passés `FAIT` avec la justification ; entrée de
+   journal ajoutée.
+4. `agents/progress.md` : état global réécrit (socle complet, seul le push reste), tableau des
+   étapes actualisé, réalisations de la vérification navigateur listées, prochaine étape
+   proposée (push puis bonus par ordre valeur/risque).
+5. `agents/testing.md` : précision que le responsive n'est vérifié que manuellement, dans le
+   navigateur (desktop et 375 px).
 
 ## Fichiers touchés
 
-- `frontend/components/**`, `frontend/app/page.tsx`, `frontend/store/taskStore.ts`,
-  `frontend/__tests__/**`, `frontend/jest.config.mjs`, `frontend/jest.setup.ts`,
-  `frontend/package.json` (script `test` + dépendances de test), `package-lock.json`
-- Doc : `agents/testing.md`, `agents/frontend.md`, `agents/roadmap.md`,
-  `agents/progress.md`, `agents/last-work.md`
+- `README.md`, `agents/roadmap.md`, `agents/progress.md`, `agents/testing.md`,
+  `agents/last-work.md`
 
 ## Décisions prises
 
-- **Erreur relancée par `addTask`/`updateTask`** : sans cela la modale se fermerait sur un
-  échec et l'utilisateur croirait la tâche enregistrée. Documenté dans `frontend.md`.
-- **Confirmation locale à la carte** (`useState`) plutôt que dans le store : un état
-  éphémère d'un seul composant n'a pas à entrer dans l'état global.
-- **`selectHasActiveFilters` comme définition unique** de « filtre actif », utilisé par
-  `Column` et `Toolbar` : une duplication repérée en cours de route a été supprimée, pas
-  documentée.
-- **Libellés d'accessibilité complets** sur les flèches désactivées (« déjà dans la première
-  colonne ») : le premier jet produisait un libellé vide pour l'extrémité.
+- **Temps annoncé ≈ 3 h 30** : les commits couvrent 18:14 → 21:04 (≈ 2 h 50) ; le reste
+  correspond à la vérification manuelle effectuée après coup. Valeur arrondie vers le haut
+  plutôt que vers le bas, pour ne pas sous-déclarer.
+- **Bonus non entamés**, conformément au sujet (« aucun bonus n'est requis ») et à la règle du
+  projet : ils ne sont proposés qu'après accord, une fois le socle livré.
 
 ## Vérifications
 
-- `npx tsc --noEmit` dans `frontend/` : code 0 (tests compris).
-- `npm run build` : build de production réussi.
-- `npm test --workspace frontend` : **8 tests verts** (2 suites) — fetch, erreur de fetch,
-  rollback optimiste, succès, filtre combiné, rendu de carte, flèche désactivée, clic sur →.
-- Runtime : API et `next dev` lancés ensemble, `GET /` → **HTTP 200**, HTML contenant
-  toolbar, bouton « Nouvelle tâche », les trois colonnes et l'état vide. Serveurs arrêtés.
-- **Non vérifié** : le rendu après chargement client (cartes réelles, déplacement, modale,
-  mobile) n'a pas été observé dans un navigateur — aucune capture n'a été demandée.
+- Aucun changement de code dans cette tâche : seuls des fichiers Markdown ont été modifiés.
+- Les commandes citées dans le README avaient déjà été exécutées depuis la racine lors des
+  tâches précédentes (build, tests, démarrage).
+- Le parcours fonctionnel a été validé par le donneur d'ordre lui-même, dans son navigateur.
 
 ## Points ouverts
 
-- Vérification visuelle et fonctionnelle dans un navigateur (F15), puis README final.
-- Glisser-déposer (bonus B1) non fait, volontairement.
-- Push vers `origin` toujours en attente d'authentification.
+- **Push vers `origin`** toujours impossible depuis cet environnement (aucun identifiant
+  GitHub) : reste la seule ligne non cochée du rendu (R8).
+- Bonus B1 à B6 non traités, par choix.

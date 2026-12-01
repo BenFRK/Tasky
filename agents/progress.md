@@ -8,9 +8,10 @@
 
 ## Où en est le projet
 
-Phase de cadrage. La documentation IA est en place et le dépôt Git est initialisé sur la
-branche `main`, remote `origin` déclaré vers `github.com/BenFRK/Tasky`) ; le code applicatif
-n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifiant GitHub.
+Le socle obligatoire du PDF est **complet et validé** : API NestJS testée, interface Next.js
++ Zustand testée, et parcours de bout en bout vérifié par le donneur d'ordre dans le
+navigateur, mobile compris. Il ne reste que le **push vers `origin`** (bloqueur
+d'authentification) ; les bonus n'ont pas été entamés.
 
 | Étape | État |
 | --- | --- |
@@ -19,9 +20,9 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
 | Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
-| Frontend Next.js + Zustand (F1 → F16) | `EN COURS` — F1–F14 et F16 faits ; reste la vérification visuelle (F15) |
-| README de rendu + Git (R1 → R8) | `À FAIRE` |
-| Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
+| Frontend Next.js + Zustand (F1 → F16) | `FAIT` — dont responsive validé dans le navigateur |
+| README de rendu + Git (R1 → R8) | `FAIT` — sauf R8 (push) |
+| Bonus (B1 → B6) | `NON FAIT` — assumé, le sujet les dit facultatifs |
 
 Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas les lignes.
 
@@ -74,14 +75,17 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   modale création/édition validée côté client, états chargement / erreur / vide / aucun
   résultat.
 - Front testé : 8 tests Jest + Testing Library (`taskStore`, `TaskCard`), API mockée.
-- **Reste à vérifier visuellement** (navigateur) : rendu des cartes après chargement et
-  mise en page mobile.
+- **Parcours validé dans le navigateur** par le donneur d'ordre : chargement, compteurs,
+  déplacement ← / → et rollback, création, validation client, édition, désassignation,
+  suppression confirmée, recherche insensible à la casse, filtre combiné, mobile 375 px.
+- README finalisé : état du projet, commandes des deux applications, temps réellement passé
+  (≈ 3 h 30 réparties par étape) et suites possibles.
 
 ## Prochaine étape proposée
 
-Vérifier le board dans un navigateur (chargement réel, déplacement, modale, mobile), puis
-finaliser le README (commandes front, temps total) et pousser le dépôt. Non entamé : attend
-l'accord du donneur d'ordre.
+Pousser le dépôt sur `origin` (PAT ou push depuis la machine du donneur d'ordre), puis, si le
+souhait est exprimé, traiter les bonus par ordre valeur/risque : Swagger (B4), persistance des
+filtres (B2), glisser-déposer (B1), `docker-compose` (B3). Rien n'est entamé sans accord.
 
 ## Décisions ouvertes
 

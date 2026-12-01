@@ -62,7 +62,8 @@ Base SQLite de test dédiée, remise à zéro avant la suite. Parcours :
 
 ## Ce qu'on ne teste pas
 
-- Les styles et le responsive (vérifiés visuellement).
+- Les styles et le responsive : vérifiés visuellement dans le navigateur, desktop et 375 px
+  (chargement, déplacement, modale, filtres), pas couverts par un test automatisé.
 - Les composants de présentation triviaux (`Badge`, `Avatar`).
 - Les composants UI de librairie éventuels.
 

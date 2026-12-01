@@ -38,20 +38,20 @@
 | F12 | Tâches filtrées dérivées par sélecteurs (pas de double stockage) | `FAIT` |
 | F13 | Changement de statut optimiste + rollback | `FAIT` (`moveTask`, test à écrire) |
 | F14 | Types alignés avec le backend | `FAIT` — tout vient de `@kanban/shared` en `import type` |
-| F15 | Mise en page utilisable sur mobile | `EN COURS` — colonnes empilées et modale plein écran codées, **vérification visuelle à faire** |
+| F15 | Mise en page utilisable sur mobile | `FAIT` — colonnes empilées et modale plein écran, validés dans le navigateur (375 px) |
 | F16 | ≥ 2 tests : store + composant | `FAIT` — 8 tests (store + `TaskCard`) |
 
 ## Obligatoire — Rendu
 
 | # | Exigence | État |
 | --- | --- | --- |
-| R1 | `README.md` : commandes d'installation, lancement, tests | `EN COURS` — partie API écrite et commandes vérifiées ; commandes de l'interface à ajouter avec le frontend |
+| R1 | `README.md` : commandes d'installation, lancement, tests | `FAIT` — commandes des deux applications, toutes lancées depuis la racine |
 | R2 | Variables d'environnement documentées + `.env.example` | `FAIT` — table dans le README, `backend/.env.example` versionné |
 | R3 | Choix techniques et raisons (repris de `architecture.md`) | `FAIT` |
 | R4 | Ce qui serait fait avec plus de temps | `FAIT` |
-| R5 | Temps réellement passé | `EN COURS` — ≈ 2 h pour l'API, à actualiser après le frontend |
+| R5 | Temps réellement passé | `FAIT` — ≈ 3 h 30, tableau par étape dans le README |
 | R6 | Mention de l'usage d'outils d'IA | `FAIT` |
-| R7 | Historique Git lisible (commits réguliers) | `EN COURS` — dépôt initialisé, historique à tenir au fil de l'eau |
+| R7 | Historique Git lisible (commits réguliers) | `FAIT` — 14 commits, un par étape livrable |
 | R8 | Dépôt Git prêt, collaborateur ajouté si privé | `EN COURS` — remote `origin` déclaré (dépôt public, collaborateur inutile), premier `push` bloqué faute d'authentification |
 
 ## Bonus — seulement après le socle
@@ -78,6 +78,7 @@
 
 | Date | Événement |
 | --- | --- |
+| 2026-12-01 | Socle clos : parcours complet (chargement, déplacement, création, édition, suppression, filtres, mobile) validé par le donneur d'ordre dans le navigateur ; F15, R1, R5 et R7 passés `FAIT` ; README finalisé (état, temps, suites possibles) |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
 | 2026-12-01 | Composants du board : cartes (badge, extrait, initiales, ← / →, modifier, supprimer), colonnes, toolbar (recherche + filtre assigné), modale création/édition, confirmation de suppression ; 8 tests front verts |

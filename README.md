@@ -3,10 +3,11 @@
 API REST **NestJS + Prisma + SQLite** et interface **Next.js + Zustand** pour un board à trois
 colonnes (À faire, En cours, Terminé).
 
-> **État du projet.** API complète et testée (10 tests) ; interface fonctionnelle (board à
-> trois colonnes, création/modification, déplacement, suppression confirmée, recherche et
-> filtre, états de chargement/erreur/vide) et testée (8 tests). Reste la vérification
-> visuelle sur mobile, puis la finalisation de ce README.
+> **État du projet.** Terminé. API complète et testée (10 tests) ; interface fonctionnelle
+> (board à trois colonnes, création/modification, déplacement, suppression confirmée,
+> recherche et filtre, états de chargement/erreur/vide) et testée (8 tests). Parcours complet
+> vérifié dans le navigateur, y compris en mise en page mobile (375 px). Les bonus du sujet
+> ne sont pas traités : voir « Ce que je ferais avec plus de temps ».
 
 **Stack imposée respectée :** Next.js (App Router), React, TypeScript, Zustand · NestJS,
 TypeScript · base relationnelle via Prisma (SQLite ici, PostgreSQL en changeant une ligne).
@@ -156,19 +157,28 @@ de travail utilisés.
 
 ## Temps passé
 
-≈ **2 h 30** : documentation initiale, socle NestJS + Prisma, migration et seed, CRUD,
-`GET /users`, tests, audit de conformité, puis scaffold de l'interface et store Zustand. Le
-temps des composants et des tests front s'ajoutera, la valeur définitive sera mise à jour avant
-le rendu.
+≈ **3 h 30**, documentation et vérifications comprises :
+
+| Étape | Temps |
+| --- | --- |
+| Documentation de travail (`agents/`, `AGENTS.md`) et cadrage | ≈ 30 min |
+| Socle NestJS + Prisma (schéma, migration, seed), CRUD, `GET /users`, CORS, validation | ≈ 1 h |
+| Tests backend (5 unitaires, 5 e2e) et audit de conformité au sujet | ≈ 30 min |
+| Interface : scaffold, types partagés, store Zustand, board, toolbar, modale | ≈ 1 h |
+| Tests front, README, vérification du parcours dans le navigateur | ≈ 30 min |
 
 ## Ce que je ferais avec plus de temps
 
-- Terminer l'interface Next.js + Zustand (création/modification, déplacement optimiste,
-  suppression avec confirmation, filtres, états de chargement/erreur/vide).
-- `docker-compose.yml` pour lancer API + base + front en une commande.
-- Documentation Swagger de l'API (`@nestjs/swagger`), qui rendrait les DTO auto-documentés.
-- Pagination et tri paramétrables côté API, utiles dès que le volume augmente.
+- Glisser-déposer entre colonnes (`@dnd-kit`), en gardant les flèches ← / → comme repli
+  clavier et tactile plutôt qu'en les remplaçant.
+- Documentation Swagger (`@nestjs/swagger`) générée depuis les DTO, pour supprimer la
+  duplication entre `agents/api.md` et le code.
 - Persistance des filtres dans l'URL, pour partager une vue filtrée.
+- `docker-compose.yml` pour lancer API + base + front en une commande.
+- Pagination et tri paramétrables côté API, utiles dès que le volume augmente.
+- Intégration continue (typecheck, builds, tests des deux workspaces) et `prettier`/`eslint`
+  en `pre-commit`.
+- Tests de bout en bout du parcours navigateur (Playwright), aujourd'hui vérifié à la main.
 
 ## Documentation de travail
 
