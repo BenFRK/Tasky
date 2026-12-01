@@ -1,6 +1,6 @@
 # API REST — NestJS
 
-> Statut : `EN COURS` — CRUD des tâches implémenté et vérifié ; `GET /users` reste à écrire.
+> Statut : `FAIT` — CRUD des tâches, `GET /users`, `GET /health` et documentation OpenAPI.
 > Base URL : `http://localhost:3001`.
 > **Toute nouvelle route ou modification de contrat met ce fichier à jour dans le même commit.**
 
@@ -64,7 +64,9 @@ seule règle de validation, et le front peut transmettre directement la valeur d
 | `priority` | `@IsOptional` `@IsEnum(TaskPriority)` |
 | `assigneeId` | `@IsOptional` `@IsString` — `null` accepté pour désassigner |
 
-`UpdateTaskDto` : `PartialType(CreateTaskDto)` — via `@nestjs/mapped-types`.
+`UpdateTaskDto` : `PartialType(CreateTaskDto)` — via `@nestjs/swagger` (et non
+`@nestjs/mapped-types`) pour que les champs restent documentés dans Swagger ; la validation
+est identique.
 
 `assigneeId: null` dans un `PATCH` **désassigne** la tâche : le service traduit `null` en
 `disconnect` et `undefined` en champ absent, la distinction est donc réelle et non ambiguë.
@@ -92,6 +94,23 @@ Les messages restent en anglais (convention Nest) ; le front les affiche tels qu
 `FAIT` et vérifié : `400` sur titre vide, statut inconnu, champ non déclaré
 (`property couleur should not exist`), description > 2000 ; `404` sur tâche ou assigné
 inconnus ; `204` sans corps sur `DELETE`.
+
+## Documentation OpenAPI (Swagger)
+
+- Interface : **`GET /docs`**, schéma JSON : **`GET /docs-json`** (OpenAPI 3.0).
+- Montée dans `src/swagger.ts`, appelée par `main.ts` juste avant `listen`.
+- Trois tags : `tasks`, `users`, `health`. Chaque route porte son résumé, ses codes réels
+  (`200`, `201`, `204`, `400`, `404`) et, pour `GET /tasks`, ses trois query params.
+- Le corps de `PATCH` affiche bien les cinq champs : `PartialType` provient de
+  `@nestjs/swagger`, qui reporte les métadonnées du `CreateTaskDto`.
+- Les réponses sont typées par `src/openapi/schemas.ts` (`TaskResponse`, `UserResponse`,
+  `HealthResponse`) : classes **de documentation uniquement**, qui `implements` les types de
+  `@kanban/shared` pour qu'un champ oublié casse la compilation. Les dates y sont des chaînes
+  ISO, comme dans la réponse HTTP réelle.
+- Les enums `TaskStatus` / `TaskPriority` sont exposés comme composants réutilisables
+  (`enumName`), donc les valeurs autorisées sont visibles dans l'interface.
+- Toujours active, y compris en production : l'API n'expose ni donnée sensible ni écriture
+  que le board n'utilise pas déjà.
 
 ## CORS
 

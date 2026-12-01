@@ -169,8 +169,9 @@ détaillent celles qui le méritent.
 | 15 | **Documentation IA dans `agents/`**, `AGENTS.md` comme protocole | La doc doit survivre à l'agent qui l'a écrite : un point d'entrée court et des fichiers par domaine sont plus fiables qu'un seul gros fichier. |
 | 16 | **Commits en français**, `type(scope): message`, aucune attribution IA | Rendu francophone et historique lisible ; l'usage d'IA est déclaré une seule fois dans le README (R6). |
 | 17 | `GET /tasks` trié par **`createdAt` décroissant** | Aucune exigence du PDF : une tâche créée doit apparaître en tête de sa colonne, sinon elle est invisible si la colonne déborde. |
-| 18 | `@nestjs/mapped-types` **épinglé en 2.1.x**, pas en 12 | La 12 est ESM-only : Jest/ts-jest en CommonJS ne peut pas la charger. La 2.1.1 est CJS et déclare Nest 11 compatible. |
+| 18 | `@nestjs/mapped-types` **épinglé en 2.1.x**, pas en 12 | La 12 est ESM-only : Jest/ts-jest en CommonJS ne peut pas la charger. La 2.1.1 est CJS et déclare Nest 11 compatible. Depuis l'ajout de Swagger, `PartialType` vient de `@nestjs/swagger`, qui embarque la 2.1.1 : la dépendance directe a été retirée, le piège vaut pour tout futur usage direct. |
 | 19 | Tests e2e sur une base **dédiée** `prisma/test.db`, recréée par `db push --force-reset` | Le parcours e2e écrit et supprime : il ne doit jamais modifier `dev.db`, et chaque exécution part d'un état vide déterministe. |
+| 20 | Documentation **OpenAPI par décorateurs** (`@nestjs/swagger` 11), UI sur `/docs`, JSON sur `/docs-json` | Générée depuis les contrôleurs et les DTO, elle ne peut pas dériver du code contrairement à une doc recopiée ; `/docs` évite un préfixe `/api` qui laisserait croire à une version d'API. Aucun préfixe global, donc les URL du front et des tests ne changent pas. |
 
 ## Décisions ouvertes
 

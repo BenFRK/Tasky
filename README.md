@@ -6,8 +6,9 @@ colonnes (À faire, En cours, Terminé).
 > **État du projet.** Terminé. API complète et testée (10 tests) ; interface fonctionnelle
 > (board à trois colonnes, création/modification, déplacement, suppression confirmée,
 > recherche et filtre, états de chargement/erreur/vide) et testée (8 tests). Parcours complet
-> vérifié dans le navigateur, y compris en mise en page mobile (375 px). Les bonus du sujet
-> ne sont pas traités : voir « Ce que je ferais avec plus de temps ».
+> vérifié dans le navigateur, y compris en mise en page mobile (375 px). Côté bonus, seule la
+> documentation Swagger est traitée (`/docs`) ; les autres restent à faire, voir « Ce que je
+> ferais avec plus de temps ».
 
 **Stack imposée respectée :** Next.js (App Router), React, TypeScript, Zustand · NestJS,
 TypeScript · base relationnelle via Prisma (SQLite ici, PostgreSQL en changeant une ligne).
@@ -67,6 +68,10 @@ npm run dev:web   # interface sur http://localhost:3000
 
 Les deux terminaux sont nécessaires : l'interface appelle l'API sur le port 3001.
 Vérification rapide : `GET http://localhost:3001/health` → `{"status":"ok"}`.
+
+Documentation interactive de l'API : **http://localhost:3001/docs** (schéma OpenAPI brut sur
+`/docs-json`). Elle est générée depuis les contrôleurs et les DTO, et permet d'essayer les
+routes directement.
 
 ## Tester
 
@@ -143,6 +148,9 @@ curl -X POST http://localhost:3001/tasks -H 'Content-Type: application/json' \
   contrat casse la compilation plutôt que de produire un bug silencieux.
 - **Tailwind avec quelques tokens** (`status.*`, `priority.*`) : les couleurs portent un sens,
   et chaque badge de priorité garde un libellé texte pour l'accessibilité.
+- **Swagger (`@nestjs/swagger`) en complément du README** : la documentation OpenAPI est
+  générée depuis les contrôleurs et les DTO au lieu d'être recopiée, donc elle ne peut pas
+  diverger du code ; routes, paramètres, enums et codes d'erreur y sont visibles et testables.
 - **Tests** : 5 unitaires sur `TasksService` (Prisma mocké : `where` des filtres, valeurs par
   défaut, 404 sans écriture) et 5 e2e sur une base jetable, dont un parcours complet
   création → suppression. Aucun test ne touche `dev.db`.

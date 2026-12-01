@@ -22,7 +22,7 @@ entamés.
 | Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
 | Frontend Next.js + Zustand (F1 → F16) | `FAIT` — dont responsive validé dans le navigateur |
 | README de rendu + Git (R1 → R8) | `FAIT` |
-| Bonus (B1 → B6) | `NON FAIT` — assumé, le sujet les dit facultatifs |
+| Bonus (B1 → B6) | `EN COURS` — B4 (Swagger) fait ; B1, B2, B3 restent possibles, B5 et B6 écartés |
 
 Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas les lignes.
 
@@ -79,10 +79,14 @@ Aucun. Le push, longtemps bloqué faute d'identifiant GitHub, est passé en **SS
   suppression confirmée, recherche insensible à la casse, filtre combiné, mobile 375 px.
 - README finalisé : état du projet, commandes des deux applications, temps réellement passé
   (≈ 3 h 30 réparties par étape) et suites possibles.
+- **Bonus B4** : documentation OpenAPI générée depuis les contrôleurs et les DTO, servie sur
+  `/docs` (interface) et `/docs-json` (schéma). 7 routes, 3 tags, enums réutilisables,
+  codes 201/204/400/404 documentés. Vérifié au runtime : les deux URL répondent 200 et le
+  schéma contient bien les routes et les champs de `PATCH`.
 
 ## Prochaine étape proposée
 
-Le dépôt est rendu. Si des bonus sont souhaités, par ordre valeur/risque : Swagger (B4),
+Le dépôt est rendu et le bonus B4 (Swagger) est en place. Reste, par ordre valeur/risque :
 persistance des filtres (B2), glisser-déposer (B1), `docker-compose` (B3). Rien n'est entamé
 sans accord.
 

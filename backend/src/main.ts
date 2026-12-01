@@ -1,6 +1,7 @@
 import { Logger, ValidationPipe } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { AppModule } from './app.module'
+import { setupSwagger, SWAGGER_PATH } from './swagger'
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule)
@@ -19,9 +20,14 @@ async function bootstrap(): Promise<void> {
 
   app.enableShutdownHooks()
 
+  setupSwagger(app)
+
   const port = Number(process.env.PORT ?? 3001)
   await app.listen(port)
-  new Logger('Bootstrap').log(`API prête sur http://localhost:${port}`)
+
+  const logger = new Logger('Bootstrap')
+  logger.log(`API prête sur http://localhost:${port}`)
+  logger.log(`Documentation sur http://localhost:${port}/${SWAGGER_PATH}`)
 }
 
 void bootstrap()

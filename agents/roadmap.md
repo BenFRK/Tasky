@@ -61,7 +61,7 @@
 | B1 | Glisser-déposer (`@dnd-kit`) | `BONUS` | À évaluer en fin de parcours |
 | B2 | Persistance des filtres (`persist` ou URL) | `BONUS` | Peu coûteux si le temps le permet |
 | B3 | `docker-compose.yml` | `BONUS` | |
-| B4 | Swagger | `BONUS` | Documentation d'API déjà tenue dans `api.md` |
+| B4 | Swagger | `FAIT` | `@nestjs/swagger` 11 : UI sur `/docs`, JSON sur `/docs-json`, schémas typés, codes réels documentés |
 | B5 | Pagination / tri côté API | `BONUS` | Le seed est petit, valeur faible |
 | B6 | Server Component pour le premier chargement | `BONUS` | **Écarté** : hydrater le store depuis le serveur dupliquerait les tâches (F12) ; le store reste l'unique source de vérité |
 
@@ -78,6 +78,7 @@
 
 | Date | Événement |
 | --- | --- |
+| 2026-12-01 | Bonus B4 : documentation OpenAPI générée par décorateurs (`/docs`, `/docs-json`), 7 routes et 3 tags documentés, `PartialType` basculé sur `@nestjs/swagger` (dépendance `@nestjs/mapped-types` retirée) |
 | 2026-12-01 | Rendu en ligne : push en SSH sur `origin/main` (15 commits), dépôt public accessible ; bloqueur d'authentification levé et R8 clos |
 | 2026-12-01 | Socle clos : parcours complet (chargement, déplacement, création, édition, suppression, filtres, mobile) validé par le donneur d'ordre dans le navigateur ; F15, R1, R5 et R7 passés `FAIT` ; README finalisé (état, temps, suites possibles) |
 | 2026-12-01 | Création de la documentation IA du projet |

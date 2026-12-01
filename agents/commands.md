@@ -98,6 +98,8 @@ Les deux `.env.example` correspondants doivent être versionnés et tenus à jou
 ## Vérifications rapides
 
 ```bash
+curl http://localhost:3001/docs-json   # schéma OpenAPI
+open http://localhost:3001/docs        # interface Swagger
 curl http://localhost:3001/users
 curl "http://localhost:3001/tasks?status=TODO&search=rapport"
 curl -X PATCH http://localhost:3001/tasks/<id> -H 'Content-Type: application/json' -d '{"status":"DONE"}'
