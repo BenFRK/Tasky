@@ -5,54 +5,46 @@
 
 ## Tâche
 
-Initialiser le dépôt Git avec un `.gitignore` et un premier commit.
+Déclarer le dépôt distant puis pousser `main`.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « Initialise le dépôt Git avec un .gitignore et un premier commit
-appliquant la règle n°10. »
+**Consigne d'origine :** remote `origin` = `https://github.com/BenFRK/Tasky.git` ; push
+demandé, puis relancé après un échec attribué à la connexion.
 
 ## Ce qui a été fait
 
-1. `.gitignore` racine créé, aligné sur `agents/conventions.md` : `node_modules`, `dist`,
-   `build`, `out`, `.next`, `*.tsbuildinfo`, fichiers SQLite (`*.db`, `-journal`, `-wal`,
-   `-shm`), `.env` et `.env.*` avec exception pour `!.env.example`, logs, `coverage`,
-   caches d'outils, fichiers système et éditeurs.
-2. `git init`, branche par défaut forcée sur `main`.
-3. Premier commit `05d0d40` — `chore(agents): initialiser le dépôt et la documentation IA`,
-   corps expliquant le pourquoi, sans attribution IA, conformément à la règle n°10.
-   16 fichiers, 1 251 insertions, `.gitignore` inclus.
-4. Trace mise à jour : `progress.md` (dépôt initialisé, ligne `Remote Git` à faire),
-   `roadmap.md` (R7 et R8 passés `EN COURS`, journal).
+1. `git remote add origin https://github.com/BenFRK/Tasky.git` — vérifié par `git remote -v`.
+2. `git ls-remote --heads origin` : dépôt distant **vide**, aucune branche, prêt à recevoir
+   `main`.
+3. `git push -u origin main` tenté **deux fois** (dont une après relance demandée) : même
+   échec, `fatal: could not read Username for 'https://github.com'`, code 128.
+4. Diagnostic de l'environnement : `gh` absent, `credential.helper` vide, `GIT_ASKPASS` vide,
+   aucune variable de type token, seuls les helpers `store` / `cache` de Git sont présents
+   mais non configurés. Aucune couche d'authentification disponible.
 
 ## Fichiers touchés
 
-- `.gitignore` (créé)
-- `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md` (trace, second commit
-  `docs(agents): …`)
+- `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md` (trace)
 
 ## Décisions prises
 
-- Branche par défaut **`main`** : convention actuelle de Git et de GitHub.
-- `.gitignore` à la **racine** plutôt qu'un par package : les trois workspaces partagent les
-  mêmes exclusions, et `node_modules` vit à la racine avec npm workspaces.
-- `*.db` ignoré globalement, ce qui couvre `backend/prisma/dev.db`.
-- Identité Git : celle déjà configurée sur la machine (`BenFRK`), rien n'a été modifié.
-- Aucun remote créé : la création du dépôt distant est une action externe, elle attend une
-  consigne explicite.
+Aucune : le push a été autorisé explicitement, il bloque sur un moyen d'authentification
+absent. Aucune solution de contournement n'a été choisie unilatéralement (pas de clé
+générée, pas de token réclamé, pas de remote réécrit en SSH sans accord).
 
 ## Vérifications
 
-- `git status --short` avant commit : uniquement les 16 fichiers attendus, aucun artefact.
-- `git log --stat` après commit : commit présent sur `main`, contenu conforme.
-- `git rev-parse --is-inside-work-tree` avant : le dossier n'était pas un dépôt, il l'est
-  maintenant au premier essai.
-- `.env.example` testé avec un fichier temporaire : il apparaît en `??`, donc il est bien
-  versionnable. Attention, `git check-ignore` seul renvoie 0 même pour une négation
-  (`!.env.example`), ce qui donne une fausse alerte : se fier à `git status`, pas à lui.
+- `git remote -v` : `origin` correctement en fetch et push.
+- `git ls-remote --heads origin` : sortie vide, code 0 → dépôt distant joignable en lecture
+  et dépourvu de branches. Le réseau va bien, seul le **push** est bloqué.
+- `git log --oneline` : 3 commits locaux prêts à partir.
 
 ## Points ouverts
 
-- `R7` reste `EN COURS` : l'historique n'est lisible que s'il est alimenté à chaque étape.
-- `R8` : remote à créer et collaborateur `famenontsoaralahady@gmail.com` à ajouter **si** le
-  dépôt est privé — à faire en fin de parcours, sur consigne.
-- Prochaine étape proposée, non entamée : workspace npm racine + package `shared/`.
+- **Push en attente.** Prochaines options, au choix du donneur d'ordre :
+  1. fournir un PAT GitHub (jeton « repo »), utilisé une seule fois pour `git push` ;
+  2. générer une paire de clés SSH dans cet environnement, la clé publique étant ajoutée
+     par le donneur d'ordre sur GitHub (aucun secret partagé) ;
+  3. pousser depuis la machine du donneur d'ordre.
+- Le collaborateur `famenontsoaralahady@gmail.com` n'est **pas** à ajouter : le dépôt est
+  public, donc R8 se limite au push réussi.

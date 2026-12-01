@@ -9,13 +9,14 @@
 ## Où en est le projet
 
 Phase de cadrage. La documentation IA est en place et le dépôt Git est initialisé sur la
-branche `main` (aucun remote déclaré) ; le code applicatif n'a pas commencé.
+branche `main`, remote `origin` déclaré vers `github.com/BenFRK/Tasky`) ; le code applicatif
+n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifiant GitHub.
 
 | Étape | État |
 | --- | --- |
 | Documentation IA (`agents/` + `AGENTS.md`) | `FAIT` |
 | Dépôt Git local + `.gitignore` | `FAIT` |
-| Remote Git et collaborateur (R8) | `À FAIRE` |
+| Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `À FAIRE` |
 | Backend NestJS + Prisma (A1 → A12) | `À FAIRE` |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
@@ -38,7 +39,10 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Bloqueurs
 
-Aucun. En attente de la prochaine consigne validée.
+- **Push vers `origin`** : échec `could not read Username for 'https://github.com'`. Cet
+  environnement n'a ni `gh`, ni credential helper, ni token. Trois issues possibles :
+  PAT fourni, clé SSH générée puis autorisée sur GitHub, ou push exécuté depuis la machine
+  du donneur d'ordre.
 
 ## Prochaine étape proposée
 

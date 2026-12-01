@@ -52,7 +52,7 @@
 | R5 | Temps réellement passé | `À FAIRE` |
 | R6 | Mention de l'usage d'outils d'IA | `À FAIRE` |
 | R7 | Historique Git lisible (commits réguliers) | `EN COURS` — dépôt initialisé, historique à tenir au fil de l'eau |
-| R8 | Dépôt Git prêt, collaborateur ajouté si privé | `EN COURS` — local prêt, remote et collaborateur à créer en fin de parcours |
+| R8 | Dépôt Git prêt, collaborateur ajouté si privé | `EN COURS` — remote `origin` déclaré (dépôt public, collaborateur inutile), premier `push` bloqué faute d'authentification |
 
 ## Bonus — seulement après le socle
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Remote `origin` déclaré vers `github.com/BenFRK/Tasky` (dépôt public, vide) ; push en attente d'un moyen d'authentification |
 | 2026-12-01 | Dépôt Git initialisé sur `main` : `.gitignore` racine + premier commit `chore(agents)` regroupant la documentation |
 | 2026-12-01 | Règle n°10 ajoutée : rédaction des commits (français, `type(scope): message`, corps si nécessaire, aucune attribution IA dans les messages) |
 | 2026-12-01 | Garde-fous ajoutés à `AGENTS.md` (pas de décision autonome, description puis confirmation, ne rien présumer) et trace d'avancement en deux fichiers (`progress.md` global, `last-work.md` par tâche) |
