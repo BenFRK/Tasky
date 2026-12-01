@@ -5,65 +5,67 @@
 
 ## Tâche
 
-Scaffolder le backend NestJS avec Prisma, la migration et le seed.
+Écrire le CRUD `tasks` complet avec les DTO et les filtres.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « Scaffolde le backend NestJS avec Prisma, la migration et le seed. »
+**Consigne d'origine :** « Écris le CRUD tasks complet avec les DTO et les filtres. »
 
 ## Ce qui a été fait
 
-1. `backend/package.json` : NestJS 11, Prisma 6.19, `class-validator` /
-   `class-transformer`, `@nestjs/config` ; scripts `build`, `start:dev`, `start:prod`,
-   `prisma:migrate`, `db:seed`, `test`, `test:e2e`.
-2. Configuration : `tsconfig.json` (strict), `tsconfig` restreint à `src/**/*.ts`,
-   `nest-cli.json`, `.env.example` + `.env` (`DATABASE_URL`, `PORT`, `CORS_ORIGIN`).
-3. Code applicatif minimal : `main.ts` (CORS + `ValidationPipe` global
-   `whitelist`/`forbidNonWhitelisted`/`transform`, port 3001), `app.module.ts`,
-   `prisma/prisma.service.ts` (connexion/déconnexion), `prisma/prisma.module.ts` (`@Global`),
-   `health/health.controller.ts`.
-4. `prisma/schema.prisma` conforme à `db.md` : `User`, `Task`, enums `TaskStatus` /
-   `TaskPriority`, `onDelete: SetNull`, index sur `status` et `assigneeId`.
-5. Migration `20261201155711_init` appliquée (SQLite, `prisma/dev.db`).
-6. `prisma/seed.ts` : 4 utilisateurs, 8 tâches couvrant les 3 colonnes, les 3 priorités, une
-   tâche sans description et une sans assigné, Alice ayant 2 tâches « En cours », David
-   aucune. `upsert` + identifiants fixes → rejouable.
+1. `src/tasks/dto/create-task.dto.ts` — `implements CreateTaskInput` : titre trimé
+   (`@Transform`) 1–120, description optionnelle ≤ 2000, `status` / `priority` validés par
+   `@IsEnum`, `assigneeId` optionnel (`null` accepté pour désassigner).
+2. `src/tasks/dto/update-task.dto.ts` — `PartialType(CreateTaskDto)` via
+   `@nestjs/mapped-types` (dépendance ajoutée), `implements UpdateTaskInput`.
+3. `src/tasks/dto/list-tasks-query.dto.ts` — `implements TaskFilters` : `search`, `status`,
+   `assigneeId` tous optionnels.
+4. `src/tasks/tasks.service.ts` — logique métier : `findAll` (filtres + tri `createdAt`
+   décroissant), `findOne` (404 explicite), `create`, `update`, `remove`, plus
+   `assertAssigneeExists` (404 si l'assigné n'existe pas) et `buildWhere` (dont
+   `assigneeId=none` → `null`).
+5. `src/tasks/tasks.controller.ts` — cinq routes, aucune logique ; `DELETE` en `@HttpCode(204)`.
+6. `src/tasks/tasks.module.ts` + enregistrement dans `app.module.ts`.
 
 ## Fichiers touchés
 
-- `backend/` : `package.json`, `tsconfig.json`, `nest-cli.json`, `.env.example`, `.env`
-  (ignoré), `src/**`, `prisma/schema.prisma`, `prisma/migrations/**`, `prisma/seed.ts`
-- `package-lock.json` (install des dépendances du workspace)
-- Doc : `agents/db.md`, `agents/commands.md`, `agents/api.md`, `agents/roadmap.md`,
-  `agents/progress.md`, `agents/last-work.md`
+- `backend/src/tasks/**` (créés), `backend/src/app.module.ts`, `backend/package.json`
+  (ajout de `@nestjs/mapped-types`), `package-lock.json`
+- Doc : `agents/api.md`, `agents/roadmap.md`, `agents/progress.md`, `agents/last-work.md`
 
 ## Décisions prises
 
-- **Enums conservés sur SQLite** : `prisma validate` et la migration passent avec Prisma 6.19,
-  la limite historique n'existe plus. Aucun passage en `String` n'a donc été nécessaire — la
-  doc précise que la contrainte est portée par le client Prisma (stockage `TEXT`).
-- **`PrismaModule` global** : évite de réimporter Prisma dans chaque module métier.
-- **Seed idempotent par identifiants fixes** pour les tâches (`task-1`…), `email` unique pour
-  les utilisateurs : c'est ce qui permet de rejouer `db seed` sans doublon.
-- **`tsconfig.include` limité à `src`** : sans cela la sortie du build devenait
-  `dist/src/main.js` et `npm run start:prod` était cassé — vérifié avant/après.
+- **`PartialType` de `@nestjs/mapped-types`** plutôt qu'un DTO de mise à jour recopié à la
+  main : une seule source de règles, et le type reste dérivé de `CreateTaskInput`.
+- **Tri `createdAt` décroissant** sur `GET /tasks` : aucune exigence du PDF, choix de
+  présentation (la tâche créée apparaît en tête de colonne), désormais documenté dans
+  `api.md`.
+- **`assigneeId: null` → `disconnect`** dans le service : sans cette distinction, `null` et
+  champ absent seraient confondus et il serait impossible de désassigner.
+- L'existence de l'assigné est vérifiée **dans `TasksService`** via Prisma, sans module
+  `users` : `GET /users` reste la seule route à écrire, sans dépendance circulaire.
 
 ## Vérifications
 
-- `npx prisma validate` : schéma valide (code 0).
-- `npx prisma migrate dev --name init` : migration créée puis appliquée ; `dev.db` généré.
-- `npx prisma db seed` : « Seed terminé : 4 utilisateurs, 8 tâches. », **relancé une seconde
-  fois avec le même résultat** (idempotence).
-- `npm run build` : code 0, `dist/main.js` présent.
-- Démarrage réel `node dist/main.js` puis `curl /health` : `{"status":"ok"}`, HTTP 200 ; log
-  Nest confirmant le mapping de `/health`.
-- Lecture des données via Prisma Client : 8 tâches, statuts/priorités corrects, une tâche
-  `assigneeId = null`, deux tâches sans description.
-- Processus de test arrêté après vérification (port 3001 libre).
+Exercées en `curl` contre l'API réellement démarrée (`node dist/main.js`) :
+
+- `GET /tasks` → 200, 8 tâches ; `?status=TODO` → 3 ; `?assigneeId=none` → 1 ;
+  `?assigneeId=user-alice` → 2 ; `?search=Zustand` → 1 ; `?status=DONE&assigneeId=user-chloe`
+  → 1 (filtres combinables).
+- `GET /tasks/task-1` → 200 ; `GET /tasks/inconnu` → 404.
+- `GET /tasks?status=ARCHIVED` → 400 `status must be TODO, IN_PROGRESS or DONE`.
+- `POST` valide → 201, titre trimé, `status` par défaut `TODO` ; titre vide → 400 ; statut
+  inconnu → 400 ; champ non déclaré → 400 (`property couleur should not exist`) ;
+  description de 2001 caractères → 400 ; assigné inconnu → 404.
+- `PATCH {status}` → 200 ; `PATCH {assigneeId: null}` → 200 avec `assigneeId: null` ;
+  `PATCH {}` → 200 inchangé ; id inconnu → 404 ; assigné inconnu → 404.
+- `DELETE` → 204 sans corps ; second `DELETE` → 404 ; `GET` après suppression → 404.
+- Base remise à l'état du seed (8 tâches) après les essais, processus API arrêté et port
+  3001 libéré.
 
 ## Points ouverts
 
-- `GET /tasks` avec ou sans `assignee` imbriqué : toujours à confirmer avant le service.
-- Avertissement Prisma : la clé `prisma.seed` du `package.json` est dépréciée pour Prisma 7 ;
-  documenté dans `commands.md`, à migrer vers `prisma.config.ts` le jour venu.
+- `GET /users` non écrit (A6) ; tests unitaires et e2e non écrits (A11, A12).
+- `GET /tasks` renvoie la tâche **sans `assignee` imbriqué**, comme `PROPOSÉ` dans `api.md` :
+  toujours à confirmer par le donneur d'ordre.
 - Push vers `origin` toujours en attente d'authentification.
-- Prochaine étape proposée, non entamée : CRUD `tasks` complet (A3 → A9) puis `GET /users`.
+- Prochaine étape proposée, non entamée : `GET /users` puis les tests backend.

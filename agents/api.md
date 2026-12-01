@@ -1,6 +1,7 @@
 # API REST — NestJS
 
-> Statut : `EN COURS` — contrat cible, à implémenter. Base URL : `http://localhost:3001`.
+> Statut : `EN COURS` — CRUD des tâches implémenté et vérifié ; `GET /users` reste à écrire.
+> Base URL : `http://localhost:3001`.
 > **Toute nouvelle route ou modification de contrat met ce fichier à jour dans le même commit.**
 
 ## Routes
@@ -15,11 +16,14 @@
 | `PATCH` | `/tasks/:id` | `UpdateTaskDto` | `200` tâche modifiée | `400`, `404` |
 | `DELETE` | `/tasks/:id` | — | `204` sans corps | `404` |
 
+`FAIT` — `src/tasks/` (module, contrôleur mince, service métier, `dto/`). Ordre de
+`GET /tasks` : **`createdAt` décroissant**, une tâche créée arrive donc en tête de colonne.
+
 ### Utilisateurs
 
 | Méthode | URL | Succès | Notes |
 | --- | --- | --- | --- |
-| `GET` | `/users` | `200` liste | Lecture seule, sert au sélecteur d'assigné |
+| `GET` | `/users` | `200` liste | `À FAIRE` — lecture seule, sert au sélecteur d'assigné. La table est déjà seedée et liée aux tâches ; le service valide l'existence de l'assigné directement via Prisma. |
 
 Pas de `POST`/`PATCH`/`DELETE` sur `/users` : le PDF exclut la gestion des utilisateurs.
 
@@ -41,13 +45,14 @@ partir de `assigneeId`. Cela évite de sérialiser deux fois la même personne d
 | `assigneeId` | `string` (`"none"` pour les non assignées) | Filtre par personne |
 | `search` | `string` | Recherche insensible à la casse sur le titre |
 
-Combinables. Validation via un `ListTasksQueryDto` avec `@IsOptional()` + `@IsEnum` ;
-une valeur invalide renvoie `400` avec un message explicite.
+Combinables. `FAIT` — `src/tasks/dto/list-tasks-query.dto.ts` (`@IsOptional()` + `@IsEnum`) ;
+une valeur invalide renvoie `400` avec un message explicite, vérifié sur
+`?status=ARCHIVED`.
 
 **Décision** — `assigneeId=none` plutôt qu'un booléen `unassigned` : un seul paramètre, une
 seule règle de validation, et le front peut transmettre directement la valeur du filtre.
 
-## DTO — `PROPOSÉ`
+## DTO — `FAIT`
 
 `CreateTaskDto`
 
@@ -59,7 +64,10 @@ seule règle de validation, et le front peut transmettre directement la valeur d
 | `priority` | `@IsOptional` `@IsEnum(TaskPriority)` |
 | `assigneeId` | `@IsOptional` `@IsString` — `null` accepté pour désassigner |
 
-`UpdateTaskDto` : `PartialType(CreateTaskDto)`.
+`UpdateTaskDto` : `PartialType(CreateTaskDto)` — via `@nestjs/mapped-types`.
+
+`assigneeId: null` dans un `PATCH` **désassigne** la tâche : le service traduit `null` en
+`disconnect` et `undefined` en champ absent, la distinction est donc réelle et non ambiguë.
 
 Les DTO Nest **implémentent** les types partagés de `@kanban/shared`
 (`CreateTaskInput`, `UpdateTaskInput`) : `class CreateTaskDto implements CreateTaskInput`.
@@ -80,6 +88,10 @@ suffit, et le front appelle déjà `updateTask`. Moins de routes, moins de doubl
 
 Les messages restent en anglais (convention Nest) ; le front les affiche tels quels dans son
 état d'erreur. Pas de filtre d'exception custom : le format par défaut de Nest est déjà lisible.
+
+`FAIT` et vérifié : `400` sur titre vide, statut inconnu, champ non déclaré
+(`property couleur should not exist`), description > 2000 ; `404` sur tâche ou assigné
+inconnus ; `204` sans corps sur `DELETE`.
 
 ## CORS
 

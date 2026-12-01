@@ -18,7 +18,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Dépôt Git local + `.gitignore` | `FAIT` |
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
-| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — socle et base prêts (A1, A2, A10), CRUD à écrire |
+| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — A1–A5, A7–A10 faits ; reste `GET /users` (A6) et les tests (A11, A12) |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
@@ -44,6 +44,10 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 - Backend qui démarre : NestJS 11, `PrismaModule` global, `ValidationPipe` global, CORS,
   `GET /health` à 200. Base SQLite migrée (`init`) et seedée (4 utilisateurs, 8 tâches),
   seed rejouable sans doublon.
+- CRUD `tasks` complet et exercé au curl : 201 / 204 / 400 / 404 conformes, filtres
+  `status`, `assigneeId` (dont `none`) et `search` opérationnels, `PATCH` capable de
+  désassigner avec `assigneeId: null`.
+- `GET /users` manque : c'est la seule route restante côté API avec les tests.
 
 ## Bloqueurs
 
@@ -54,9 +58,8 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Prochaine étape proposée
 
-Écrire le CRUD `tasks` : module, contrôleur, service, DTO `CreateTaskDto` /
-`UpdateTaskDto` / `ListTasksQueryDto` (A3 → A9), puis `GET /users`. Non entamé : attend
-l'accord du donneur d'ordre.
+Ajouter `GET /users` (module lecture seule) pour clôturer A6, puis écrire les tests backend
+(A11 unitaires, A12 e2e). Non entamé : attend l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 
