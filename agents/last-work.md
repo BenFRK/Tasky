@@ -5,55 +5,50 @@
 
 ## Tâche
 
-Clore le socle obligatoire : constater la validation du parcours dans le navigateur, finaliser
-le README de rendu et marquer les lignes restantes du `roadmap.md`.
+Rendre le dépôt : pousser `main` sur le dépôt GitHub public `BenFRK/Tasky`.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « tout marche basé sur test-technique-candidat.pdf c'est quoi la
-prochaine étapes » puis « on va d'abord clore le socle ».
+**Consigne d'origine :** « je pense on va s'occuper de du depots git et seulement après
+gratter les bonus ».
 
 ## Ce qui a été fait
 
-1. Lecture du PDF pour recouper le périmètre : le socle obligatoire est intégralement couvert,
-   aucun manque fonctionnel n'a été trouvé.
-2. `README.md` :
-   - bloc « État du projet » réécrit : projet terminé, 10 tests API + 8 tests front, parcours
-     vérifié dans le navigateur y compris en mobile, bonus non traités ;
-   - « Temps passé » : ≈ **3 h 30**, réparti dans un tableau par étape (cadrage et doc, socle
-     et API, tests et audit, interface, finitions et vérification) ;
-   - « Ce que je ferais avec plus de temps » : la liste citait la fin de l'interface, désormais
-     faite ; remplacée par des suites réelles (dnd-kit en gardant les flèches, Swagger, filtres
-     dans l'URL, `docker-compose`, pagination, CI + prettier, Playwright).
-3. `agents/roadmap.md` : F15, R1, R5, R7 passés `FAIT` avec la justification ; entrée de
-   journal ajoutée.
-4. `agents/progress.md` : état global réécrit (socle complet, seul le push reste), tableau des
-   étapes actualisé, réalisations de la vérification navigateur listées, prochaine étape
-   proposée (push puis bonus par ordre valeur/risque).
-5. `agents/testing.md` : précision que le responsive n'est vérifié que manuellement, dans le
-   navigateur (desktop et 375 px).
+1. Diagnostic de l'authentification : `gh` absent, aucun `credential.helper`, mais une paire
+   de clés existe dans `~/.ssh/`. `ssh -T git@github.com` répond **« Hi BenFRK! You've
+   successfully authenticated »** : la clé est déjà autorisée sur le compte. Aucun token n'est
+   donc nécessaire.
+2. `git ls-remote git@github.com:BenFRK/Tasky.git` : dépôt accessible et **vide**, donc aucun
+   risque de `non-fast-forward`.
+3. Remote basculé de `https://github.com/BenFRK/Tasky.git` à
+   `git@github.com:BenFRK/Tasky.git`, puis `git push -u origin main`.
+4. Vérifications après push : `origin/main` pointe sur `8328a66`, `git rev-list --count
+   origin/main` → **15 commits**, et `https://github.com/BenFRK/Tasky` répond **HTTP 200**
+   sans authentification (dépôt bien public, collaborateur inutile).
+5. Documentation alignée : R8 passé `FAIT` dans `roadmap.md`, section « Bloqueurs » de
+   `progress.md` vidée et expliquée (push SSH), prochaine étape recentrée sur les bonus.
 
 ## Fichiers touchés
 
-- `README.md`, `agents/roadmap.md`, `agents/progress.md`, `agents/testing.md`,
-  `agents/last-work.md`
+- Aucun fichier de code.
+- `agents/roadmap.md`, `agents/progress.md`, `agents/last-work.md`
+- Configuration locale : URL du remote `origin` (non versionnée).
 
 ## Décisions prises
 
-- **Temps annoncé ≈ 3 h 30** : les commits couvrent 18:14 → 21:04 (≈ 2 h 50) ; le reste
-  correspond à la vérification manuelle effectuée après coup. Valeur arrondie vers le haut
-  plutôt que vers le bas, pour ne pas sous-déclarer.
-- **Bonus non entamés**, conformément au sujet (« aucun bonus n'est requis ») et à la règle du
-  projet : ils ne sont proposés qu'après accord, une fois le socle livré.
+- **Push en SSH plutôt qu'en HTTPS + token** : la clé existante est déjà autorisée, ce qui
+  évite de manipuler un secret et de le faire transiter par la conversation. Le remote est
+  conservé en SSH, donc les prochains `push` fonctionneront sans intervention.
+- **Pas de `--force`, pas de rebase** : le dépôt distant était vide, un push simple suffisait.
 
 ## Vérifications
 
-- Aucun changement de code dans cette tâche : seuls des fichiers Markdown ont été modifiés.
-- Les commandes citées dans le README avaient déjà été exécutées depuis la racine lors des
-  tâches précédentes (build, tests, démarrage).
-- Le parcours fonctionnel a été validé par le donneur d'ordre lui-même, dans son navigateur.
+- `git ls-remote origin` → `refs/heads/main` = `8328a66428bb…`.
+- `git rev-list --count origin/main` → 15 commits.
+- `curl https://github.com/BenFRK/Tasky` → **HTTP 200** (visibilité publique).
+- L'historique distant est identique au local, arbre de travail propre avant le commit de
+  documentation.
 
 ## Points ouverts
 
-- **Push vers `origin`** toujours impossible depuis cet environnement (aucun identifiant
-  GitHub) : reste la seule ligne non cochée du rendu (R8).
-- Bonus B1 à B6 non traités, par choix.
+- Bonus B1 à B6 non traités : à aborder seulement si le donneur d'ordre le demande.
+- Le dépôt public n'a pas de description ni de topics GitHub ; sans effet sur le rendu.

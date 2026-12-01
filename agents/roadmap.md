@@ -52,7 +52,7 @@
 | R5 | Temps réellement passé | `FAIT` — ≈ 3 h 30, tableau par étape dans le README |
 | R6 | Mention de l'usage d'outils d'IA | `FAIT` |
 | R7 | Historique Git lisible (commits réguliers) | `FAIT` — 14 commits, un par étape livrable |
-| R8 | Dépôt Git prêt, collaborateur ajouté si privé | `EN COURS` — remote `origin` déclaré (dépôt public, collaborateur inutile), premier `push` bloqué faute d'authentification |
+| R8 | Dépôt Git prêt, collaborateur ajouté si privé | `FAIT` — poussé en SSH sur `github.com/BenFRK/Tasky` (dépôt public, collaborateur inutile) |
 
 ## Bonus — seulement après le socle
 
@@ -78,6 +78,7 @@
 
 | Date | Événement |
 | --- | --- |
+| 2026-12-01 | Rendu en ligne : push en SSH sur `origin/main` (15 commits), dépôt public accessible ; bloqueur d'authentification levé et R8 clos |
 | 2026-12-01 | Socle clos : parcours complet (chargement, déplacement, création, édition, suppression, filtres, mobile) validé par le donneur d'ordre dans le navigateur ; F15, R1, R5 et R7 passés `FAIT` ; README finalisé (état, temps, suites possibles) |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |

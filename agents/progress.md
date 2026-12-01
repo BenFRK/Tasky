@@ -8,20 +8,20 @@
 
 ## Où en est le projet
 
-Le socle obligatoire du PDF est **complet et validé** : API NestJS testée, interface Next.js
-+ Zustand testée, et parcours de bout en bout vérifié par le donneur d'ordre dans le
-navigateur, mobile compris. Il ne reste que le **push vers `origin`** (bloqueur
-d'authentification) ; les bonus n'ont pas été entamés.
+Le socle obligatoire du PDF est **complet, validé et rendu** : API NestJS testée, interface
+Next.js + Zustand testée, parcours de bout en bout vérifié par le donneur d'ordre dans le
+navigateur (mobile compris), et dépôt public poussé sur GitHub. Les bonus n'ont pas été
+entamés.
 
 | Étape | État |
 | --- | --- |
 | Documentation IA (`agents/` + `AGENTS.md`) | `FAIT` |
 | Dépôt Git local + `.gitignore` | `FAIT` |
-| Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
+| Remote Git et collaborateur (R8) | `FAIT` — `origin` en SSH, `main` poussée sur `github.com/BenFRK/Tasky` |
 | Workspace npm racine + package `shared/` | `FAIT` |
 | Backend NestJS + Prisma (A1 → A12) | `FAIT` — CRUD, users, validation, 5 unitaires et 5 e2e verts |
 | Frontend Next.js + Zustand (F1 → F16) | `FAIT` — dont responsive validé dans le navigateur |
-| README de rendu + Git (R1 → R8) | `FAIT` — sauf R8 (push) |
+| README de rendu + Git (R1 → R8) | `FAIT` |
 | Bonus (B1 → B6) | `NON FAIT` — assumé, le sujet les dit facultatifs |
 
 Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas les lignes.
@@ -60,10 +60,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Bloqueurs
 
-- **Push vers `origin`** : échec `could not read Username for 'https://github.com'`. Cet
-  environnement n'a ni `gh`, ni credential helper, ni token. Trois issues possibles :
-  PAT fourni, clé SSH générée puis autorisée sur GitHub, ou push exécuté depuis la machine
-  du donneur d'ordre.
+Aucun. Le push, longtemps bloqué faute d'identifiant GitHub, est passé en **SSH** : la clé
+`~/.ssh/id_rsa` était déjà autorisée sur le compte `BenFRK`. Le remote a été basculé de
+`https` à `git@github.com:BenFRK/Tasky.git` pour que le push fonctionne sans token.
 
 ## Acquis
 
@@ -83,9 +82,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Prochaine étape proposée
 
-Pousser le dépôt sur `origin` (PAT ou push depuis la machine du donneur d'ordre), puis, si le
-souhait est exprimé, traiter les bonus par ordre valeur/risque : Swagger (B4), persistance des
-filtres (B2), glisser-déposer (B1), `docker-compose` (B3). Rien n'est entamé sans accord.
+Le dépôt est rendu. Si des bonus sont souhaités, par ordre valeur/risque : Swagger (B4),
+persistance des filtres (B2), glisser-déposer (B1), `docker-compose` (B3). Rien n'est entamé
+sans accord.
 
 ## Décisions ouvertes
 
