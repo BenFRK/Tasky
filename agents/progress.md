@@ -18,7 +18,7 @@ n'a pas commencé. Le `push` est en attente : l'environnement n'a aucun identifi
 | Dépôt Git local + `.gitignore` | `FAIT` |
 | Remote Git et collaborateur (R8) | `EN COURS` — remote `origin` déclaré, premier `push` bloqué faute d'authentification |
 | Workspace npm racine + package `shared/` | `FAIT` |
-| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — A1–A5, A7–A10 faits ; reste `GET /users` (A6) et les tests (A11, A12) |
+| Backend NestJS + Prisma (A1 → A12) | `EN COURS` — A1–A10 faits ; restent les tests (A11 unicaires, A12 e2e) |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
 | README de rendu + Git (R1 → R8) | `À FAIRE` |
 | Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
@@ -47,7 +47,9 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 - CRUD `tasks` complet et exercé au curl : 201 / 204 / 400 / 404 conformes, filtres
   `status`, `assigneeId` (dont `none`) et `search` opérationnels, `PATCH` capable de
   désassigner avec `assigneeId: null`.
-- `GET /users` manque : c'est la seule route restante côté API avec les tests.
+- API complète côté routes : `GET /users` en lecture seule (4 utilisateurs, tri
+  alphabétique), aucune écriture exposée.
+- Il ne reste côté backend que les tests (A11, A12).
 
 ## Bloqueurs
 
@@ -58,8 +60,8 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 
 ## Prochaine étape proposée
 
-Ajouter `GET /users` (module lecture seule) pour clôturer A6, puis écrire les tests backend
-(A11 unitaires, A12 e2e). Non entamé : attend l'accord du donneur d'ordre.
+Écrire les tests backend (A11 : 4 cas unitaires sur `TasksService` ; A12 : un e2e
+Jest + Supertest). Non entamé : attend l'accord du donneur d'ordre.
 
 ## Décisions ouvertes
 

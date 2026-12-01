@@ -12,7 +12,7 @@
 | A3 | CRUD tâches (lister, créer, consulter, modifier, supprimer) | `FAIT` |
 | A4 | Changement de colonne (via `PATCH` statut) | `FAIT` |
 | A5 | Champ : titre, statut, priorité, description optionnelle, assigné optionnel | `FAIT` |
-| A6 | Table `users` liée aux tâches + `GET /users` | `EN COURS` — table, seed et liaison faits ; route `GET /users` à écrire |
+| A6 | Table `users` liée aux tâches + `GET /users` | `FAIT` |
 | A7 | Filtre par statut, filtre par assigné, recherche par titre | `FAIT` |
 | A8 | `class-validator` + `ValidationPipe` global, erreurs 400 lisibles | `FAIT` |
 | A9 | Codes HTTP 201 / 204 / 400 / 404 corrects | `FAIT` |
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | `GET /users` en lecture seule (tri alphabétique), vérifié au curl ; A6 clos |
 | 2026-12-01 | CRUD `tasks` complet : DTO validés (types partagés), filtres `status` / `assigneeId` (dont `none`) / `search`, codes HTTP vérifiés au curl |
 | 2026-12-01 | Backend scaffoldé : NestJS 11 + Prisma 6.19, schéma `Task`/`User` migré, seed de 4 utilisateurs et 8 tâches, `GET /health` vérifié |
 | 2026-12-01 | Monorepo npm workspaces en place : `package.json` racine, package `@kanban/shared` (types purs) lié et vérifié en `--strict` |

@@ -23,7 +23,7 @@
 
 | Méthode | URL | Succès | Notes |
 | --- | --- | --- | --- |
-| `GET` | `/users` | `200` liste | `À FAIRE` — lecture seule, sert au sélecteur d'assigné. La table est déjà seedée et liée aux tâches ; le service valide l'existence de l'assigné directement via Prisma. |
+| `GET` | `/users` | `200` liste | `FAIT` — `src/users/`, lecture seule, triée par `name` croissant pour un sélecteur stable. Vérifié : 4 utilisateurs, `POST /users` → 404. |
 
 Pas de `POST`/`PATCH`/`DELETE` sur `/users` : le PDF exclut la gestion des utilisateurs.
 
