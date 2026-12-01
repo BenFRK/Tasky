@@ -42,7 +42,7 @@ npx prisma db seed
 npm run start:dev
 
 # vérification de production
-npm run build && node dist/main.js
+npm run build && npm run start:prod
 
 # tests
 npm run test          # unitaires

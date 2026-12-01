@@ -45,12 +45,12 @@
 
 | # | Exigence | État |
 | --- | --- | --- |
-| R1 | `README.md` : commandes d'installation, lancement, tests | `À FAIRE` |
-| R2 | Variables d'environnement documentées + `.env.example` | `À FAIRE` |
-| R3 | Choix techniques et raisons (repris de `architecture.md`) | `À FAIRE` |
-| R4 | Ce qui serait fait avec plus de temps | `À FAIRE` |
-| R5 | Temps réellement passé | `À FAIRE` |
-| R6 | Mention de l'usage d'outils d'IA | `À FAIRE` |
+| R1 | `README.md` : commandes d'installation, lancement, tests | `EN COURS` — partie API écrite et commandes vérifiées ; commandes de l'interface à ajouter avec le frontend |
+| R2 | Variables d'environnement documentées + `.env.example` | `FAIT` — table dans le README, `backend/.env.example` versionné |
+| R3 | Choix techniques et raisons (repris de `architecture.md`) | `FAIT` |
+| R4 | Ce qui serait fait avec plus de temps | `FAIT` |
+| R5 | Temps réellement passé | `EN COURS` — ≈ 2 h pour l'API, à actualiser après le frontend |
+| R6 | Mention de l'usage d'outils d'IA | `FAIT` |
 | R7 | Historique Git lisible (commits réguliers) | `EN COURS` — dépôt initialisé, historique à tenir au fil de l'eau |
 | R8 | Dépôt Git prêt, collaborateur ajouté si privé | `EN COURS` — remote `origin` déclaré (dépôt public, collaborateur inutile), premier `push` bloqué faute d'authentification |
 
@@ -80,6 +80,7 @@
 | --- | --- |
 | 2026-12-01 | Création de la documentation IA du projet |
 | 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Audit de conformité backend vs PDF : script `start:prod` manquant ajouté (référencé par la doc), CORS et recherche insensible à la casse vérifiés au runtime ; README rédigé |
 | 2026-12-01 | Tests backend : 5 unitaires (service mocké) + 5 e2e (base `test.db` jetable), tous verts ; A11 et A12 clos |
 | 2026-12-01 | `GET /users` en lecture seule (tri alphabétique), vérifié au curl ; A6 clos |
 | 2026-12-01 | CRUD `tasks` complet : DTO validés (types partagés), filtres `status` / `assigneeId` (dont `none`) / `search`, codes HTTP vérifiés au curl |

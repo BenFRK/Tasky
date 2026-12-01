@@ -51,6 +51,11 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   alphabétique), aucune écriture exposée.
 - Backend couvert : 5 tests unitaires sur `TasksService` (service mocké, sans base) et
   5 tests e2e sur une base `prisma/test.db` recréée à chaque exécution. Tous verts.
+- Conformité backend au PDF vérifiée point par point : CRUD, déplacement de colonne, champs
+  obligatoires et optionnels, table `users` liée et récupérable, filtres et recherche,
+  `class-validator` + pipe global, codes 201/204/400/404, CORS (vérifié par préflight),
+  3+ unitaires et 1+ e2e. Seul manque trouvé : le script `start:prod`, ajouté.
+- README rédigé pour la partie API ; ses commandes ont été lancées depuis la racine.
 
 ## Bloqueurs
 
@@ -60,6 +65,10 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
   du donneur d'ordre.
 
 ## Prochaine étape proposée
+
+Le workspace `frontend/` n'existe pas encore : `npm run dev:web` échoue, et le README ne
+peut pas documenter l'interface tant qu'elle n'est pas écrite. C'est donc le prochain
+chantier.
 
 Passer au frontend : scaffold Next.js + Tailwind, store Zustand et affichage des trois
 colonnes (F1 → F4), qui débloque les tests front exigés par le PDF. Non entamé : attend
