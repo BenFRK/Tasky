@@ -1,0 +1,45 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Build et artefacts
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# Base de données SQLite (Prisma)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environnement — les modèles sont versionnés
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tests et couverture
+coverage/
+.nyc_output/
+
+# Cache des outils
+.cache/
+.eslintcache
+.turbo/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

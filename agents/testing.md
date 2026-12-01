@@ -1,0 +1,60 @@
+# Stratégie de tests
+
+> Statut : `EN COURS`. **Tout test ajouté ou supprimé met ce fichier à jour.**
+
+## Exigences du PDF — non négociables
+
+| Niveau | Minimum exigé | Framework |
+| --- | --- | --- |
+| Backend unitaires | **≥ 3** tests sur la logique métier | Jest |
+| Backend e2e | **≥ 1** test | Jest + Supertest |
+| Front | **≥ 2** tests : un store, un composant | Jest ou Vitest + Testing Library |
+
+Les minimums sont un plancher. On ne vise pas un taux de couverture : on couvre la logique
+qui peut casser (filtres, optimisme, validation).
+
+## Backend — tests unitaires (`tasks.service.spec.ts`)
+
+| # | Cas |
+| --- | --- |
+| 1 | `create` transmet le DTO au repository et applique les valeurs par défaut (statut `TODO`, priorité `MEDIUM`) |
+| 2 | `findAll` construit le bon `where` : filtre statut + assigné + recherche `contains` combinés |
+| 3 | `update` lève `NotFoundException` quand la tâche n'existe pas |
+| 4 | `remove` lève `NotFoundException` et ne supprime rien quand la tâche n'existe pas |
+
+Prisma est mocké (client injecté) : les tests unitaires ne touchent pas la base.
+
+## Backend — test e2e (`test/tasks.e2e-spec.ts`)
+
+Base SQLite de test dédiée, remise à zéro avant la suite. Parcours :
+
+1. `GET /tasks` → `200`.
+2. `POST /tasks` titre valide → `201`, corps conforme.
+3. `POST /tasks` titre vide → `400` avec message lisible.
+4. `PATCH /tasks/:id` inexistant → `404`.
+5. `DELETE /tasks/:id` → `204`, puis `GET` → `404`.
+
+## Frontend
+
+| Fichier | Type | Contenu |
+| --- | --- | --- |
+| `taskStore.test.ts` | store Zustand | `fetchTasks` remplit le state ; `moveTask` met à jour immédiatement puis **rollback** si l'API échoue ; `selectFilteredTasks` filtre par recherche + statut |
+| `TaskCard.test.tsx` | composant | Rend titre, badge de priorité et initiales ; le clic sur → déclenche `moveTask` |
+
+`lib/api.ts` est mocké dans les tests de store (`jest.mock`) : aucun appel réseau réel.
+
+## Ce qu'on ne teste pas
+
+- Les styles et le responsive (vérifiés visuellement).
+- Les composants de présentation triviaux (`Badge`, `Avatar`).
+- Les composants UI de librairie éventuels.
+
+## Commandes
+
+```bash
+cd backend  && npm run test && npm run test:e2e
+cd frontend && npm test
+```
+
+À lancer avant chaque commit touchant la logique testée. Un test rouge n'est jamais
+contourné par un `skip` : on corrige la cause.

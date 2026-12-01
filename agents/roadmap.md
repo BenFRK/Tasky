@@ -1,0 +1,84 @@
+# Avancement et périmètre
+
+> Source de vérité : `test-technique-candidat.pdf`.
+> Règle : **aucun bonus avant que la section « Obligatoire » soit entièrement cochée.**
+
+## Obligatoire — API (NestJS)
+
+| # | Exigence | État |
+| --- | --- | --- |
+| A1 | Scaffolding NestJS + Prisma + SQLite | `À FAIRE` |
+| A2 | Modèles `Task` et `User` + migration + seed | `À FAIRE` |
+| A3 | CRUD tâches (lister, créer, consulter, modifier, supprimer) | `À FAIRE` |
+| A4 | Changement de colonne (via `PATCH` statut) | `À FAIRE` |
+| A5 | Champ : titre, statut, priorité, description optionnelle, assigné optionnel | `À FAIRE` |
+| A6 | Table `users` liée aux tâches + `GET /users` | `À FAIRE` |
+| A7 | Filtre par statut, filtre par assigné, recherche par titre | `À FAIRE` |
+| A8 | `class-validator` + `ValidationPipe` global, erreurs 400 lisibles | `À FAIRE` |
+| A9 | Codes HTTP 201 / 204 / 400 / 404 corrects | `À FAIRE` |
+| A10 | CORS activé | `À FAIRE` |
+| A11 | ≥ 3 tests unitaires métier | `À FAIRE` |
+| A12 | ≥ 1 test e2e (Jest + Supertest) | `À FAIRE` |
+
+## Obligatoire — Interface (Next.js + Zustand)
+
+| # | Exigence | État |
+| --- | --- | --- |
+| F1 | Scaffolding Next.js (App Router) + TypeScript | `À FAIRE` |
+| F2 | Trois colonnes avec compteur en en-tête | `À FAIRE` |
+| F3 | Carte : titre, badge priorité, extrait description, assigné (initiales) | `À FAIRE` |
+| F4 | Formulaire modale/panneau création + édition, choix de l'assigné | `À FAIRE` |
+| F5 | Validation côté client | `À FAIRE` |
+| F6 | Changement de statut (boutons ← / →) | `À FAIRE` |
+| F7 | Suppression avec confirmation | `À FAIRE` |
+| F8 | Recherche par titre + filtre par personne assignée | `À FAIRE` |
+| F9 | États chargement / erreur / liste vide | `À FAIRE` |
+| F10 | Zustand porte tâches, utilisateurs, filtres, modale | `À FAIRE` |
+| F11 | Actions typées `fetchTasks`, `addTask`, `updateTask`, `moveTask`, `assignTask`, `deleteTask` | `À FAIRE` |
+| F12 | Tâches filtrées dérivées par sélecteurs (pas de double stockage) | `À FAIRE` |
+| F13 | Changement de statut optimiste + rollback | `À FAIRE` |
+| F14 | Types alignés avec le backend | `À FAIRE` |
+| F15 | Mise en page utilisable sur mobile | `À FAIRE` |
+| F16 | ≥ 2 tests : store + composant | `À FAIRE` |
+
+## Obligatoire — Rendu
+
+| # | Exigence | État |
+| --- | --- | --- |
+| R1 | `README.md` : commandes d'installation, lancement, tests | `À FAIRE` |
+| R2 | Variables d'environnement documentées + `.env.example` | `À FAIRE` |
+| R3 | Choix techniques et raisons (repris de `architecture.md`) | `À FAIRE` |
+| R4 | Ce qui serait fait avec plus de temps | `À FAIRE` |
+| R5 | Temps réellement passé | `À FAIRE` |
+| R6 | Mention de l'usage d'outils d'IA | `À FAIRE` |
+| R7 | Historique Git lisible (commits réguliers) | `À FAIRE` |
+| R8 | Dépôt Git prêt, collaborateur ajouté si privé | `À FAIRE` |
+
+## Bonus — seulement après le socle
+
+| # | Bonus | État | Décision |
+| --- | --- | --- | --- |
+| B1 | Glisser-déposer (`@dnd-kit`) | `BONUS` | À évaluer en fin de parcours |
+| B2 | Persistance des filtres (`persist` ou URL) | `BONUS` | Peu coûteux si le temps le permet |
+| B3 | `docker-compose.yml` | `BONUS` | |
+| B4 | Swagger | `BONUS` | Documentation d'API déjà tenue dans `api.md` |
+| B5 | Pagination / tri côté API | `BONUS` | Le seed est petit, valeur faible |
+| B6 | Server Component pour le premier chargement | `BONUS` | Conflit possible avec le parsing d'URL, à évaluer |
+
+## Ordre de travail retenu
+
+1. Docs (ce dossier) + `AGENTS.md`.
+2. Backend : scaffold → Prisma → CRUD + validateurs + CORS → seed → tests.
+3. Frontend : scaffold → types + `lib/api.ts` → store → board et cartes → modale → filtres et
+   états → responsive → tests.
+4. README de rendu.
+5. Bonus si — et seulement si — tout le tableau obligatoire est coché.
+
+## Journal
+
+| Date | Événement |
+| --- | --- |
+| 2026-12-01 | Création de la documentation IA du projet |
+| 2026-12-01 | Décisions tranchées : style **Tailwind CSS**, types partagés via package local **`shared/`** (npm workspaces) |
+| 2026-12-01 | Règle n°10 ajoutée : rédaction des commits (français, `type(scope): message`, corps si nécessaire, aucune attribution IA dans les messages) |
+| 2026-12-01 | Garde-fous ajoutés à `AGENTS.md` (pas de décision autonome, description puis confirmation, ne rien présumer) et trace d'avancement en deux fichiers (`progress.md` global, `last-work.md` par tâche) |

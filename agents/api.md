@@ -1,0 +1,88 @@
+# API REST — NestJS
+
+> Statut : `EN COURS` — contrat cible, à implémenter. Base URL : `http://localhost:3001`.
+> **Toute nouvelle route ou modification de contrat met ce fichier à jour dans le même commit.**
+
+## Routes
+
+### Tâches
+
+| Méthode | URL | Corps | Succès | Erreurs |
+| --- | --- | --- | --- | --- |
+| `GET` | `/tasks` | — | `200` liste de tâches | — |
+| `GET` | `/tasks/:id` | — | `200` tâche | `404` |
+| `POST` | `/tasks` | `CreateTaskDto` | `201` tâche créée | `400`, `404` si `assigneeId` inconnu |
+| `PATCH` | `/tasks/:id` | `UpdateTaskDto` | `200` tâche modifiée | `400`, `404` |
+| `DELETE` | `/tasks/:id` | — | `204` sans corps | `404` |
+
+### Utilisateurs
+
+| Méthode | URL | Succès | Notes |
+| --- | --- | --- | --- |
+| `GET` | `/users` | `200` liste | Lecture seule, sert au sélecteur d'assigné |
+
+Pas de `POST`/`PATCH`/`DELETE` sur `/users` : le PDF exclut la gestion des utilisateurs.
+
+### Santé
+
+`GET /health` → `200 { status: 'ok' }` — utile pour vérifier le démarrage en développement.
+
+## Query params de `GET /tasks`
+
+| Param | Type | Effet |
+| --- | --- | --- |
+| `status` | `TODO \| IN_PROGRESS \| DONE` | Filtre par colonne |
+| `assigneeId` | `string` (`"none"` pour les non assignées) | Filtre par personne |
+| `search` | `string` | Recherche insensible à la casse sur le titre |
+
+Combinables. Validation via un `ListTasksQueryDto` avec `@IsOptional()` + `@IsEnum` ;
+une valeur invalide renvoie `400` avec un message explicite.
+
+**Décision** — `assigneeId=none` plutôt qu'un booléen `unassigned` : un seul paramètre, une
+seule règle de validation, et le front peut transmettre directement la valeur du filtre.
+
+## DTO — `PROPOSÉ`
+
+`CreateTaskDto`
+
+| Champ | Règles |
+| --- | --- |
+| `title` | `@IsString` `@Length(1, 120)` `@Transform(trim)` |
+| `description` | `@IsOptional` `@IsString` `@MaxLength(2000)` |
+| `status` | `@IsOptional` `@IsEnum(TaskStatus)` |
+| `priority` | `@IsOptional` `@IsEnum(TaskPriority)` |
+| `assigneeId` | `@IsOptional` `@IsString` — `null` accepté pour désassigner |
+
+`UpdateTaskDto` : `PartialType(CreateTaskDto)`.
+
+Les DTO Nest **implémentent** les types partagés de `@kanban/shared`
+(`CreateTaskInput`, `UpdateTaskInput`) : `class CreateTaskDto implements CreateTaskInput`.
+Le compilateur signale alors toute divergence entre le contrat de l'API et celui du front.
+
+Un DTO dédié `MoveTaskDto { status }` n'est **pas** retenu : `PATCH /tasks/:id` avec `status`
+suffit, et le front appelle déjà `updateTask`. Moins de routes, moins de doublons.
+
+## Format des erreurs
+
+`ValidationPipe` global (`whitelist`, `forbidNonWhitelisted`, `transform`) → Nest renvoie :
+
+```json
+{ "statusCode": 400, "message": ["title must be longer than or equal to 1 characters"], "error": "Bad Request" }
+```
+
+`404` : `{ "statusCode": 404, "message": "Task with id \"xxx\" not found", "error": "Not Found" }`.
+
+Les messages restent en anglais (convention Nest) ; le front les affiche tels quels dans son
+état d'erreur. Pas de filtre d'exception custom : le format par défaut de Nest est déjà lisible.
+
+## CORS
+
+Activé dans `main.ts` pour l'origine du frontend (`http://localhost:3000`), via
+`CORS_ORIGIN` en variable d'environnement.
+
+## Règles métier portées par le service
+
+- Vérifier l'existence de la tâche avant `PATCH`/`DELETE` → `404`.
+- Vérifier l'existence de l'assigné lors d'une création/modification → `404` explicite.
+- `updatedAt` géré par Prisma.
+- Un `PATCH` vide est accepté et ne change rien (pas de `400` artificiel).

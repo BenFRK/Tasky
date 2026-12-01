@@ -1,0 +1,49 @@
+# Avancement global du projet
+
+> Vue d'ensemble, volontairement courte. Pour le détail du dernier pas, voir
+> `last-work.md`. Pour la checklist des exigences du PDF, voir `roadmap.md`.
+> À mettre à jour à la fin de chaque tâche (règle n°7 de `AGENTS.md`).
+
+**Dernière mise à jour :** 2026-12-01
+
+## Où en est le projet
+
+Phase de cadrage. La documentation IA est en place ; le code applicatif n'a pas commencé.
+Aucun dépôt Git initialisé à ce stade.
+
+| Étape | État |
+| --- | --- |
+| Documentation IA (`agents/` + `AGENTS.md`) | `FAIT` |
+| Workspace npm racine + package `shared/` | `À FAIRE` |
+| Backend NestJS + Prisma (A1 → A12) | `À FAIRE` |
+| Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
+| README de rendu + Git (R1 → R8) | `À FAIRE` |
+| Bonus (B1 → B6) | `BLOQUÉ` — après le socle obligatoire |
+
+Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas les lignes.
+
+## Ce qui est acquis
+
+- Stack et structure décidées : npm workspaces `backend/`, `frontend/`, `shared/`.
+- Style : Tailwind CSS, tokens limités, pas de librairie UI.
+- Types partagés : `@kanban/shared`, types uniquement, importés en `import type`.
+- Changement de statut par boutons ← / → ; `PATCH /tasks/:id` avec `status`.
+- Règles de collaboration : pas de décision autonome, description puis confirmation.
+- Convention de commits arrêtée : messages en français, `type(scope): message`, corps si le
+  pourquoi n'est pas évident, pas d'attribution IA dans les commits (règle n°10).
+
+## Bloqueurs
+
+Aucun. En attente de la prochaine consigne validée.
+
+## Prochaine étape proposée
+
+Créer le `package.json` racine (workspaces) et le package `shared/` avec ses types.
+Non entamé : attend l'accord du donneur d'ordre.
+
+## Décisions ouvertes
+
+| Sujet | Où c'est suivi |
+| --- | --- |
+| `react-hook-form` vs formulaire manuel | `architecture.md` |
+| Premier chargement `useEffect` vs Server Component (B6) | `architecture.md` |
