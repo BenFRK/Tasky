@@ -5,59 +5,51 @@
 
 ## Tâche
 
-Ajouter une règle sur la rédaction des commits et des messages.
+Initialiser le dépôt Git avec un `.gitignore` et un premier commit.
 
 **Date :** 2026-12-01
-**Consigne d'origine :** « Ajoute une règle sur la façon dont tu rédiges les commits et les
-messages. »
-
-## Arbitrages reçus du donneur d'ordre
-
-| Question | Réponse retenue |
-| --- | --- |
-| Langue des messages | **Français** (titres et corps) |
-| Attribution IA dans les commits | **Aucune** — pas de trailer, pas de mention « generated with » |
-| Corps de message | **Obligatoire seulement quand le pourquoi n'est pas évident** |
+**Consigne d'origine :** « Initialise le dépôt Git avec un .gitignore et un premier commit
+appliquant la règle n°10. »
 
 ## Ce qui a été fait
 
-1. `AGENTS.md` — nouvelle **Règle n°10 « Rédiger les commits »** :
-   - format `type(scope): message`, types `feat` / `fix` / `refactor` / `test` / `docs` /
-     `chore`, scopes `api` / `web` / `shared` / `agents` ;
-   - titre impératif ≤ 72 caractères, sans point final, jamais `wip` ni `update files` ;
-   - corps qui dit **pourquoi**, jamais **quoi** ;
-   - un commit = une intention, pas de code cassé committé « pour sauver » ;
-   - la doc du domaine voyage dans le même commit, la trace seule passe en `docs(agents): …` ;
-   - fichiers jamais versionnés (`node_modules`, `.env`, `dev.db`, `.next`, `dist`) ;
-   - `--amend`, rebase, réécriture d'historique et `push` interdits sans accord ;
-   - aucune attribution IA dans les messages : déclaration unique dans le `README.md` (R6) ;
-   - le message est montré avant d'être écrit.
-2. Checklist « Fin de tâche » complétée : vérifier la conformité du message de commit.
-3. `agents/conventions.md` — section `## Git` réduite à un résumé qui renvoie à la règle
-   n°10, pour éviter deux textes divergents.
+1. `.gitignore` racine créé, aligné sur `agents/conventions.md` : `node_modules`, `dist`,
+   `build`, `out`, `.next`, `*.tsbuildinfo`, fichiers SQLite (`*.db`, `-journal`, `-wal`,
+   `-shm`), `.env` et `.env.*` avec exception pour `!.env.example`, logs, `coverage`,
+   caches d'outils, fichiers système et éditeurs.
+2. `git init`, branche par défaut forcée sur `main`.
+3. Premier commit `05d0d40` — `chore(agents): initialiser le dépôt et la documentation IA`,
+   corps expliquant le pourquoi, sans attribution IA, conformément à la règle n°10.
+   16 fichiers, 1 251 insertions, `.gitignore` inclus.
+4. Trace mise à jour : `progress.md` (dépôt initialisé, ligne `Remote Git` à faire),
+   `roadmap.md` (R7 et R8 passés `EN COURS`, journal).
 
 ## Fichiers touchés
 
-- `AGENTS.md` (règle n°10 + checklist de fin de tâche)
-- `agents/conventions.md` (section Git)
-- `agents/progress.md` (acquis)
-- `agents/roadmap.md` (journal)
-- `agents/last-work.md` (ce fichier)
+- `.gitignore` (créé)
+- `agents/progress.md`, `agents/roadmap.md`, `agents/last-work.md` (trace, second commit
+  `docs(agents): …`)
 
 ## Décisions prises
 
-Aucune décision propre : les trois arbitrages viennent du donneur d'ordre et sont tracés
-ci-dessus. Le placement de la règle (protocole `AGENTS.md` + renvoi depuis
-`conventions.md`) a été annoncé puis validé avant écriture.
+- Branche par défaut **`main`** : convention actuelle de Git et de GitHub.
+- `.gitignore` à la **racine** plutôt qu'un par package : les trois workspaces partagent les
+  mêmes exclusions, et `node_modules` vit à la racine avec npm workspaces.
+- `*.db` ignoré globalement, ce qui couvre `backend/prisma/dev.db`.
+- Identité Git : celle déjà configurée sur la machine (`BenFRK`), rien n'a été modifié.
+- Aucun remote créé : la création du dépôt distant est une action externe, elle attend une
+  consigne explicite.
 
 ## Vérifications
 
-- `grep` sur `Règle n°` : les numéros 1 à 10 sont uniques et dans l'ordre dans `AGENTS.md`.
-- `grep` sur `français ou en anglais` : l'ancienne consigne floue de `conventions.md` a
-  bien disparu.
-- Aucun fichier de code touché ; aucun commit créé (dépôt Git toujours non initialisé).
+- `git status --short` avant commit : uniquement les 16 fichiers attendus, aucun artefact.
+- `git log --stat` après commit : commit présent sur `main`, contenu conforme.
+- `git rev-parse --is-inside-work-tree` avant : le dossier n'était pas un dépôt, il l'est
+  maintenant au premier essai.
 
 ## Points ouverts
 
+- `R7` reste `EN COURS` : l'historique n'est lisible que s'il est alimenté à chaque étape.
+- `R8` : remote à créer et collaborateur `famenontsoaralahady@gmail.com` à ajouter **si** le
+  dépôt est privé — à faire en fin de parcours, sur consigne.
 - Prochaine étape proposée, non entamée : workspace npm racine + package `shared/`.
-- Le dépôt Git n'existe pas encore ; lors du premier commit, appliquer la règle n°10.

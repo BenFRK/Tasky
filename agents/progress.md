@@ -8,12 +8,14 @@
 
 ## Où en est le projet
 
-Phase de cadrage. La documentation IA est en place ; le code applicatif n'a pas commencé.
-Aucun dépôt Git initialisé à ce stade.
+Phase de cadrage. La documentation IA est en place et le dépôt Git est initialisé sur la
+branche `main` (aucun remote déclaré) ; le code applicatif n'a pas commencé.
 
 | Étape | État |
 | --- | --- |
 | Documentation IA (`agents/` + `AGENTS.md`) | `FAIT` |
+| Dépôt Git local + `.gitignore` | `FAIT` |
+| Remote Git et collaborateur (R8) | `À FAIRE` |
 | Workspace npm racine + package `shared/` | `À FAIRE` |
 | Backend NestJS + Prisma (A1 → A12) | `À FAIRE` |
 | Frontend Next.js + Zustand (F1 → F16) | `À FAIRE` |
@@ -31,6 +33,8 @@ Le détail des cases A/F/R est dans `roadmap.md` ; ce fichier n'en recopie pas l
 - Règles de collaboration : pas de décision autonome, description puis confirmation.
 - Convention de commits arrêtée : messages en français, `type(scope): message`, corps si le
   pourquoi n'est pas évident, pas d'attribution IA dans les commits (règle n°10).
+- Historique Git démarré : premier commit sur `main` contenant le `.gitignore` et toute la
+  documentation, avant la première ligne de code.
 
 ## Bloqueurs
 
